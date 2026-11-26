@@ -312,6 +312,203 @@ async function handleApi(request, env) {
     return json({ ok: true, platform: "cloudflare-workers", portal: "srisathyasai-csr", status: "operational" });
   }
 
+  // 1a. Consolidated Abstract of CSR, DMF & P4 Funds (Statement Date: 27.08.2026)
+  if (path === "/api/funds-summary" && method === "GET") {
+    return json({
+      ok: true,
+      as_of: "2026-08-27",
+      title: "SRI SATHYA SAI DISTRICT — INFORMATION ON CSR, DMF & P4 FUNDS",
+      source: "SSS_Dist_-_Information_on_CSR_DMF_P4_Funds_422927e2.pdf",
+      statement_date: "27.08.2026",
+      abstract: [
+        {
+          sl_no: 1,
+          fund_key: "CSR",
+          name: "CSR Funds",
+          works: 20,
+          estimated_cost_lakhs: 2431.42,
+          expenditure_lakhs: 1210.0,
+          balance_lakhs: 1221.42,
+          completed: 11,
+          in_progress: 9,
+          not_started: 0,
+          tender_stage: 0
+        },
+        {
+          sl_no: 2,
+          fund_key: "DMF",
+          name: "DMF Funds",
+          works: 58,
+          estimated_cost_lakhs: 1039.85,
+          expenditure_lakhs: 462.1,
+          balance_lakhs: 577.75,
+          completed: 22,
+          in_progress: 24,
+          not_started: 12,
+          tender_stage: 0
+        },
+        {
+          sl_no: 3,
+          fund_key: "P4",
+          name: "P4 Funds",
+          works: 14,
+          estimated_cost_lakhs: 350.0,
+          expenditure_lakhs: 125.5,
+          balance_lakhs: 224.5,
+          completed: 4,
+          in_progress: 6,
+          not_started: 2,
+          tender_stage: 2
+        }
+      ],
+      totals: {
+        works: 92,
+        estimated_cost_lakhs: 3821.27,
+        expenditure_lakhs: 1797.6,
+        balance_lakhs: 2023.67,
+        completed: 37,
+        in_progress: 39,
+        not_started: 14,
+        tender_stage: 2
+      }
+    });
+  }
+
+  // 1b. Official Collector & Joint Collector Profiles API
+  if (path === "/api/officers" && method === "GET") {
+    return json({
+      ok: true,
+      officers: {
+        collector: {
+          role: "collector",
+          name: "Sri A. Shyam Prasad, I.A.S",
+          shortName: "Sri A. Shyam Prasad, I.A.S",
+          designation: "Collector & District Magistrate, Sri Sathya Sai District",
+          shortDesignation: "Collector & District Magistrate",
+          committeeRole: "Chairman, District CSR Coordination Committee",
+          email: "collector-sssai@ap.gov.in",
+          secondaryEmail: "sss.peshi.collector@gmail.com",
+          photoUrl: "img/collector.jpg",
+          portraitUrl: "img/collector.jpg",
+          kicker: "From the Desk of the District Collector",
+          message:
+            "Sri Sathya Sai District Administration has established Sri Sathya Sai CSR Connect as a dedicated single-window partnership mechanism. Our objective is to present corporate organisations, philanthropic foundations, and public institutions with rigorously verified, investment-ready development projects. Under the supervision of the District CSR Coordination Committee, every commitment is supported by transparent milestone monitoring, verified utilization certificates, and measurable community outcomes. I invite development partners to join hands with the District Administration in strengthening rural infrastructure and human development across our 32 mandals.",
+          updatedAt: "2026-11-25T12:45:00.000Z"
+        },
+        joint_collector: {
+          role: "joint_collector",
+          name: "Sri Mantri Mourya Bharadwaj, I.A.S",
+          shortName: "Sri M. Mourya Bharadwaj, I.A.S",
+          designation: "Joint Collector & Additional District Magistrate, Sri Sathya Sai District",
+          shortDesignation: "Joint Collector & Addl. District Magistrate",
+          committeeRole: "Vice-Chairman & Nodal Reviewing Authority, District CSR Cell",
+          email: "jc-sssai@ap.gov.in",
+          secondaryEmail: "sss.peshi.collector@gmail.com",
+          photoUrl: "img/joint-collector.jpg",
+          portraitUrl: "img/joint-collector.jpg",
+          kicker: "From the Desk of the Joint Collector",
+          message:
+            "Through coordinated line-department convergence and real-time field verification, the District CSR Facilitation Cell ensures that every corporate and philanthropic investment translates into durable public assets. From fluoride-free RO drinking water plants and smart digital classrooms to modernized residential welfare hostels, our administration provides end-to-end technical DPR assistance, expedited administrative clearances, and geo-tagged progress audits across all five revenue divisions.",
+          updatedAt: "2026-11-25T12:45:00.000Z"
+        }
+      },
+      officialEmails: [
+        "collector-sssai@ap.gov.in",
+        "jc-sssai@ap.gov.in",
+        "sss.peshi.collector@gmail.com"
+      ]
+    });
+  }
+
+  // 1c. District CSR Success Stories API
+  if (path === "/api/success-stories" && method === "GET") {
+    return json({
+      ok: true,
+      data: [
+        {
+          id: 1,
+          code: "CSR-01 & CSR-02",
+          title: "Additional Classrooms at ZPHS Penukonda & RO Water Plants in 10 Govt. Schools",
+          mandal: "Penukonda & Somandepalli Mandals",
+          sector: "Smart Education & Skills",
+          partner: "KIA India Pvt. Ltd.",
+          outlay: "₹195.00 Lakhs (₹150L + ₹45L)",
+          beneficiaries: "Government School Students across Penukonda Constituency",
+          completedDate: "Completed · Handed Over & Functional",
+          impactMetric: "100% Expenditure Utilised (₹195.00 Lakhs)",
+          beforeState: "Classroom overcrowding at ZPHS Penukonda and lack of purified RO drinking water plants across 10 government schools in Somandepalli Mandal.",
+          afterState: "Constructed new classroom infrastructure at ZPHS Penukonda (₹150.00 Lakhs, handed over) and commissioned functional RO water plants in 10 Somandepalli schools (₹45.00 Lakhs).",
+          quote: "Executed in full coordination with Sri Sathya Sai District Administration — both the ZPHS Penukonda classroom block and Somandepalli school RO units are 100% completed and functional.",
+          quoteAuthor: "KIA India Pvt. Ltd. CSR Team · Penukonda Constituency"
+        },
+        {
+          id: 2,
+          code: "CSR-04 & CSR-15",
+          title: "Digital Classrooms in 15 High Schools & Dual Desks for Govt. Junior College",
+          mandal: "Puttaparthi & Kothacheruvu Mandals",
+          sector: "Smart Education & Skills",
+          partner: "Infosys Foundation & ICICI Foundation",
+          outlay: "₹140.50 Lakhs (₹110.50L + ₹30L)",
+          beneficiaries: "High School & Junior College Students, Puttaparthi Constituency",
+          completedDate: "Completed · Operational & Supplied",
+          impactMetric: "100% Expenditure Utilised (₹140.50 Lakhs)",
+          beforeState: "High schools in Puttaparthi lacked digital smart-learning classrooms, while Government Junior College Kothacheruvu faced acute shortage of student dual desks.",
+          afterState: "Established operational digital classrooms across 15 high schools (Infosys Foundation, ₹110.50 Lakhs) and supplied dual desks to Govt. Junior College, Kothacheruvu (ICICI Foundation, ₹30.00 Lakhs).",
+          quote: "Both educational infrastructure works have achieved 100% financial utilisation and are actively operational for rural students across Puttaparthi Constituency.",
+          quoteAuthor: "District Education & Collectorate CSR Review Cell"
+        },
+        {
+          id: 3,
+          code: "CSR-10 & CSR-08",
+          title: "Lepakshi Temple Tourist Amenities Complex & Gorantla PHC Renovation",
+          mandal: "Lepakshi & Gorantla Mandals",
+          sector: "Healthcare & Heritage Infrastructure",
+          partner: "HPCL CSR & Hyundai Mobis",
+          outlay: "₹200.00 Lakhs (₹135L + ₹65L)",
+          beneficiaries: "Pilgrims, Artisans & Rural Patients in Hindupur & Penukonda Constituencies",
+          completedDate: "Completed · Handed Over",
+          impactMetric: "100% Expenditure Utilised (₹200.00 Lakhs)",
+          beforeState: "Inadequate public sanitation and visitor amenities near the heritage Lepakshi Temple and aging clinical infrastructure at Gorantla Primary Health Centre.",
+          afterState: "Commissioned and handed over the Tourist Amenities & Sanitation Complex at Lepakshi (HPCL CSR, ₹135.00 Lakhs) and completed full PHC building renovation at Gorantla (Hyundai Mobis, ₹65.00 Lakhs).",
+          quote: "Verified physical completion and zero pending expenditure balance under the District Collectorate CSR tracking register as of 27.08.2026.",
+          quoteAuthor: "District CSR, DMF & P4 Monitoring Abstract (27.08.2026)"
+        }
+      ],
+      count: 3
+    });
+  }
+
+  // 1d. Firebase configuration endpoint
+  if (path === "/api/firebase-config" && method === "GET") {
+    return json({
+      ok: true,
+      config: {
+        projectId: "gen-lang-client-0539589772",
+        appId: "1:613435938359:web:2904e429847146f6f011b2",
+        apiKey: "AIzaSyBe6g9qwVnUYzCS2tW5ik6X3vjVkFgYh6w",
+        authDomain: "gen-lang-client-0539589772.firebaseapp.com",
+        storageBucket: "gen-lang-client-0539589772.firebasestorage.app",
+        messagingSenderId: "613435938359",
+        measurementId: "",
+        oAuthClientId: "613435938359-aq77u4qijjk935vj7a07mlne2ah0064u.apps.googleusercontent.com",
+        recaptchaSiteKey: ""
+      }
+    });
+  }
+
+  // 1e. Google Forms Integration Config
+  if (path === "/api/forms/config" && method === "GET") {
+    return json({
+      ok: true,
+      config: {
+        formsApiUrl: "",
+        formId: "",
+        autoSyncIntervalMins: 30,
+        syncActive: false
+      }
+    });
+  }
+
   // 2. Proposal Submission (EoI Form)
   if (path === "/api/proposals" && method === "POST") {
     if (!checkOrigin(request)) {
