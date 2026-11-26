@@ -97,16 +97,33 @@
             const ref = result && result.id ? " Reference ID: #" + result.id + "." : "";
             setStatus(
                 statusEl,
-                "Thank you. Your Expression of Interest has been recorded with the District CSR Facilitation Cell." + ref,
+                "Thank you. Your Expression of Interest has been recorded and forwarded to collector-sssai@ap.gov.in and sss.peshi.collector@gmail.com." + ref,
                 "success"
             );
+            if (typeof window.showCivicToast === "function") {
+                window.showCivicToast({
+                    type: "success",
+                    kicker: "Form CSR-01 · Single-Window Desk",
+                    title: "Expression of Interest Registered",
+                    message: "Proposal from " + company_name + " has been routed to collector-sssai@ap.gov.in and sss.peshi.collector@gmail.com.",
+                    referenceCode: result && result.id ? "Docket Ref: " + result.id : "Registered"
+                });
+            }
         } catch (err) {
             const msg = err && err.message ? err.message : "Request failed.";
             setStatus(
                 statusEl,
-                "The proposal could not be sent (" + msg + "). Please try again or email collector-sssai@ap.gov.in.",
+                "The proposal could not be sent (" + msg + "). Please try again or email collector-sssai@ap.gov.in / sss.peshi.collector@gmail.com.",
                 "error"
             );
+            if (typeof window.showCivicToast === "function") {
+                window.showCivicToast({
+                    type: "error",
+                    kicker: "Form CSR-01 · Submission Error",
+                    title: "Could Not Register EoI",
+                    message: msg
+                });
+            }
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;

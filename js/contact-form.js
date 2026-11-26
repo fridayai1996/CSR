@@ -82,15 +82,33 @@
             form.reset();
             if (consent) consent.checked = false;
             if (honeypot) honeypot.value = "";
+            const refCode = result && result.id ? "#" + result.id : "CSR-INQ-VERIFIED";
             const ref = result && result.id ? " (Reference Ticket: #" + result.id + ")" : "";
             setStatus(
                 statusEl,
-                "Thank you, " + name + "! Your inquiry has been delivered to the Sri Sathya Sai District CSR Helpdesk" + ref + ". Our officers will respond shortly.",
+                "Thank you, " + name + "! Your inquiry has been delivered to collector-sssai@ap.gov.in and sss.peshi.collector@gmail.com" + ref + ". Our officers will respond shortly.",
                 "success"
             );
+            if (typeof window.showCivicToast === "function") {
+                window.showCivicToast({
+                    type: "success",
+                    kicker: "Collectorate CSR Helpdesk",
+                    title: "Official Inquiry Registered",
+                    message: "Thank you, " + name + ". Your inquiry has been routed to collector-sssai@ap.gov.in and sss.peshi.collector@gmail.com.",
+                    referenceCode: "Ticket Ref: " + refCode
+                });
+            }
         } catch (err) {
             const msg = err && err.message ? err.message : "Submission failed.";
-            setStatus(statusEl, "Could not submit inquiry: " + msg + ". You can also email collector-sssai@ap.gov.in directly.", "error");
+            setStatus(statusEl, "Could not submit inquiry: " + msg + ". You can also email collector-sssai@ap.gov.in or sss.peshi.collector@gmail.com directly.", "error");
+            if (typeof window.showCivicToast === "function") {
+                window.showCivicToast({
+                    type: "error",
+                    kicker: "Collectorate CSR Helpdesk",
+                    title: "Inquiry Submission Failed",
+                    message: msg
+                });
+            }
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;

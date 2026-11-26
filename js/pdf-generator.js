@@ -94,7 +94,7 @@
                         <div class="seal-badge">
                             <h6 class="fw-bold text-dark mb-1">Sri Sathya Sai District CSR Facilitation Cell</h6>
                             <small class="text-muted d-block">Collectorate Building, Puttaparthi - 515134</small>
-                            <small class="text-muted d-block">Email: collector-sssai@ap.gov.in | jc-sssai@ap.gov.in</small>
+                            <small class="text-muted d-block">Email: collector-sssai@ap.gov.in | jc-sssai@ap.gov.in | sss.peshi.collector@gmail.com</small>
                         </div>
                     </div>
                     <div class="col-5 text-center">

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>CSR Project Bank | Sri Sathya Sai CSR Connect | Govt of Andhra Pradesh</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Sri Sathya Sai District CSR Project Bank , Searchable repository of verified department-wise proposals in education, healthcare, hostels, and rural infrastructure." name="description">
+    <meta content="Sri Sathya Sai District CSR Project Bank — Searchable repository of verified department-wise proposals in education, healthcare, hostels, and rural infrastructure." name="description">
 
     <!-- Favicon -->
     <link href="img/csr_logo.png" rel="icon" type="image/png">
@@ -14,21 +14,21 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Vendor CSS via CDN -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Bespoke Design Tokens & Stylesheets -->
-    <link href="css/tokens.css" rel="stylesheet">
-    <link href="css/base.css" rel="stylesheet">
-    <link href="style.css?v=20261105b" rel="stylesheet">
-    <link href="css/premium.css?v=20261105b" rel="stylesheet">
-    <link href="css/ui21.css?v=20261105b" rel="stylesheet">
+    <!-- Stylesheets -->
+    <link href="css/tokens.css?v=20261126" rel="stylesheet">
+    <link href="css/base.css?v=20261126" rel="stylesheet">
+    <link href="style.css?v=20261126" rel="stylesheet">
+    <link href="css/premium.css?v=20261126" rel="stylesheet">
+    <link href="css/ui21.css?v=20261126" rel="stylesheet">
+    <link href="css/mossline.css?v=20261126" rel="stylesheet">
 </head>
 
 <body>
@@ -39,23 +39,27 @@
     <div id="site-header"></div>
     <!-- Header Component End -->
 
-    <!-- Hero Title Header (Page 1 & 3 of Concept Note PDF) -->
-    <header id="main-content" class="hero-banner text-center" role="banner">
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3" class="border border-white border-opacity-25 bg-white bg-opacity-10">
-                <span class="badge bg-primary text-white" style="font-size: 0.72rem; letter-spacing: 0.05em;">CORE REPOSITORY</span>
-                <span class="text-white small fw-semibold" style="font-size: 0.8rem;">District Administration • Section 135 &amp; Schedule VII Permissible</span>
+    <!-- Hero Title Header -->
+    <header id="main-content" class="hero-banner" role="banner">
+        <div class="container position-relative">
+            <div class="hero-kicker-line">
+                <span>Statutory CSR Project Bank</span>
+                <span aria-hidden="true">·</span>
+                <span>Section 135 &amp; Schedule VII Permissible Proposals</span>
             </div>
-            <h1 class="display-4 mx-auto fw-bold mb-3 text-white">CSR Project Bank</h1>
-            <p class="hero-lede mx-auto text-white-50" style="max-width: 760px; font-size: 1.15rem;">
-                A searchable repository of verified, department-wise development proposals with detailed cost estimates, beneficiary targets, implementation readiness, and measurable outcomes.
+            <h1 class="display-4 fw-bold mb-3 text-white">Verified District CSR Proposals</h1>
+            <p class="hero-lede mb-4">
+                Department-wise repository of verified development projects across Sri Sathya Sai District with indicative cost estimates, beneficiary coverage, technical scope, and downloadable DPR concept briefs.
             </p>
-            <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap pt-2">
-                <a href="#repository" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold btn-shine text-nowrap">
-                    <i class="bi bi-filter-circle me-1.5"></i> Filter Proposals
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <a href="#repository" class="btn btn-info text-white px-4 py-2 fw-bold text-nowrap">
+                    Filter Available Projects
                 </a>
-                <a href="index.html#partner-form" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-bold text-nowrap">
-                    Submit General EoI
+                <button type="button" class="btn btn-light text-dark px-4 py-2 fw-bold text-nowrap" data-bs-toggle="modal" data-bs-target="#deptProposalIntakeModal">
+                    <i class="bi bi-file-earmark-plus me-1"></i> Department: Fill Project Form
+                </button>
+                <a href="index.html#partner-form" class="btn btn-outline-light px-4 py-2 fw-bold text-nowrap">
+                    Submit Expression of Interest
                 </a>
             </div>
         </div>
@@ -63,90 +67,228 @@
 
     <!-- Main Repository Content -->
     <main id="repository" class="container py-4 py-lg-5" role="main">
-        <!-- Interactive Multi-Filter Toolbar -->
-        <section class="bg-white p-3.5 p-lg-4 rounded-4 border shadow-sm mb-4" aria-label="Filter CSR Project Bank">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="text-primary fs-5" aria-hidden="true"><i class="bi bi-sliders2"></i></span>
-                    <h2 class="h5 fw-bold mb-0 text-dark">Filter Verified Department Proposals</h2>
+        <!-- Departmental Proposal Intake & Google Forms Auto-Sync Bar -->
+        <section class="dept-forms-bar mb-4" aria-label="Departmental Google Forms Integration">
+            <div class="row g-3 align-items-center justify-content-between">
+                <div class="col-lg-7">
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                        <span class="section-kicker mb-0">Departmental Proposal Intake &amp; Google Forms Sync</span>
+                        <span id="linked-form-status-badge" class="dept-source-badge">
+                            <i class="bi bi-file-earmark-text me-1"></i>On-Website Departmental Form Active
+                        </span>
+                    </div>
+                    <h2 class="h5 fw-bold text-dark mb-1">Submit Department CSR Proposals via Website Form or Google Forms</h2>
+                    <p class="small text-muted mb-0">
+                        Line departments (RWS&amp;S, School Education, Health, Social Welfare, Panchayat Raj) can fill out the CSR proposal form directly on this website or sync responses from an official Google Form. Submitted projects automatically appear below under <strong>Available Projects to Contribute</strong>.
+                    </p>
                 </div>
-                <span id="results-count" class="badge bg-light text-dark border px-3 py-2 fw-semibold">
-                    Loading Verified Proposals…
+                <div class="col-lg-5 d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                    <!-- Instant On-Website Departmental Form Button -->
+                    <button type="button" class="btn btn-primary btn-sm px-3 py-2 fw-bold text-nowrap" data-bs-toggle="modal" data-bs-target="#deptProposalIntakeModal">
+                        <i class="bi bi-plus-square me-1"></i> Fill Department Form on Website
+                    </button>
+
+                    <!-- Open Embedded Google Form on Website (visible when a Google Form is linked) -->
+                    <button type="button" id="btn-open-embedded-google-form" class="btn btn-outline-primary btn-sm px-3 py-2 fw-bold text-nowrap d-none">
+                        <i class="bi bi-window me-1"></i> Open Embedded Google Form
+                    </button>
+
+                    <!-- Official Google Sign-In Button (.gsi-material-button) -->
+                    <button type="button" id="btn-google-workspace-signin" class="gsi-material-button" title="Sign in with Google Workspace to create or sync Google Forms">
+                        <div class="gsi-material-button-state"></div>
+                        <div class="gsi-material-button-content-wrapper">
+                            <div class="gsi-material-button-icon">
+                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
+                                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                                    <path fill="none" d="M0 0h48v48H0z"></path>
+                                </svg>
+                            </div>
+                            <span class="gsi-material-button-contents">Sign in with Google</span>
+                        </div>
+                    </button>
+
+                    <!-- Signed-in user pill -->
+                    <div id="google-workspace-signedin-box" class="d-none d-inline-flex align-items-center gap-2 bg-light border px-2.5 py-1.5 rounded-3 small">
+                        <i class="bi bi-google text-primary"></i>
+                        <span id="google-workspace-user-email" class="fw-semibold text-dark"></span>
+                        <button type="button" id="btn-google-workspace-signout" class="btn btn-link btn-sm p-0 ms-1 text-danger text-decoration-none fw-bold">
+                            Sign out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Workspace Forms Management Controls (Revealed after Sign-In) -->
+            <div id="google-forms-workspace-controls" class="d-none mt-3 pt-3 border-top">
+                <div class="row g-2 align-items-end">
+                    <div class="col-lg-4 col-md-6">
+                        <label for="drive-forms-select" class="form-label small fw-semibold text-muted mb-1">1. Select Existing Google Form from Drive</label>
+                        <select id="drive-forms-select" class="form-select form-select-sm">
+                            <option value="">-- Select a Google Form from your Google Drive --</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <label for="google-form-id-input" class="form-label small fw-semibold text-muted mb-1">Or Paste Google Form ID / Form URL</label>
+                        <input type="text" id="google-form-id-input" class="form-control form-control-sm" placeholder="Paste Google Form ID or docs.google.com/forms/d/... URL">
+                    </div>
+                    <div class="col-lg-4 col-md-12 d-flex flex-wrap gap-2">
+                        <button type="button" id="btn-link-google-form" class="btn btn-sm btn-outline-primary px-3 py-2 fw-bold">
+                            <i class="bi bi-link-45deg"></i> Link &amp; Sync Form
+                        </button>
+                        <button type="button" id="btn-sync-google-form-now" class="btn btn-sm btn-primary px-3 py-2 fw-bold">
+                            <i class="bi bi-arrow-repeat"></i> Sync Responses Now
+                        </button>
+                        <button type="button" id="btn-create-official-google-form" class="btn btn-sm btn-outline-secondary px-3 py-2 fw-bold" title="Create a pre-configured District CSR Departmental Proposal Google Form in your Drive">
+                            <i class="bi bi-magic"></i> Create Official CSR Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gforms-sync-status" class="d-none" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Interactive Multi-Filter Toolbar -->
+        <section class="bg-white p-4 rounded-3 border mb-4" aria-label="Filter CSR Project Bank">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 pb-2 border-bottom">
+                <div>
+                    <span class="section-kicker mb-0">Official 27.08.2026 Register &amp; Departmental Submissions</span>
+                    <h2 class="h5 fw-bold mb-0 text-dark">Search &amp; Filter CSR, DMF &amp; P4 Sanctioned Works</h2>
+                </div>
+                <span id="results-count" class="unboxed-meta" style="font-family: var(--font-mono); font-variant-numeric: tabular-nums;">
+                    Loading register…
                 </span>
             </div>
 
             <div class="row g-3">
-                <!-- Search by keyword -->
-                <div class="col-lg-3 col-md-6">
-                    <label for="search-input" class="form-label small fw-semibold text-muted">Keyword Search</label>
-                    <input type="text" id="search-input" class="form-control form-control-sm" placeholder="e.g. Smart classrooms, RO water, PHC…" aria-label="Search proposals by keyword">
+                <!-- Search by keyword, donor, mandal, or department -->
+                <div class="col-lg-3 col-md-12">
+                    <label for="search-input" class="form-label small fw-semibold text-muted">Search Keyword, Donor, Mandal, or Code</label>
+                    <div class="projects-search-input-wrap">
+                        <i class="bi bi-search search-icon" aria-hidden="true"></i>
+                        <input type="search" id="search-input" class="form-control form-control-sm" placeholder="e.g. KIA India, BEL, RO water, Penukonda, CSR-03..." aria-label="Search proposals by keyword, donor, mandal, or department">
+                    </div>
+                </div>
+
+                <!-- Fund Category Filter -->
+                <div class="col-lg-2 col-md-4">
+                    <label for="fund-filter" class="form-label small fw-semibold text-muted">Fund Category</label>
+                    <select id="fund-filter" class="form-select form-select-sm" style="height: 38px;" aria-label="Filter by fund category">
+                        <option value="All">All Funds (92 Works)</option>
+                        <option value="CSR">CSR Funds (20)</option>
+                        <option value="DMF">DMF Funds (58)</option>
+                        <option value="P4">P4 Funds (14)</option>
+                    </select>
+                </div>
+
+                <!-- Mandal Filter (All 32 Mandals) -->
+                <div class="col-lg-2 col-md-4">
+                    <label for="mandal-filter" class="form-label small fw-semibold text-muted">Mandal (32 Mandals)</label>
+                    <select id="mandal-filter" class="form-select form-select-sm" style="height: 38px;" aria-label="Filter by mandal">
+                        <option value="All">All 32 Mandals</option>
+                        <optgroup label="Puttaparthi Division (6)">
+                            <option value="Puttaparthi">Puttaparthi</option>
+                            <option value="Bukkapatnam">Bukkapatnam</option>
+                            <option value="Kothacheruvu">Kothacheruvu</option>
+                            <option value="Nallamada">Nallamada</option>
+                            <option value="O.D. Cheruvu">Obuladevaracheruvu (O.D. Cheruvu)</option>
+                            <option value="Amadagur">Amadagur</option>
+                        </optgroup>
+                        <optgroup label="Penukonda Division (8)">
+                            <option value="Penukonda">Penukonda</option>
+                            <option value="Somandepalli">Somandepalli</option>
+                            <option value="Roddam">Roddam</option>
+                            <option value="Gorantla">Gorantla</option>
+                            <option value="Chilamathur">Chilamathur</option>
+                            <option value="Hindupur">Hindupur</option>
+                            <option value="Lepakshi">Lepakshi</option>
+                            <option value="Parigi">Parigi</option>
+                        </optgroup>
+                        <optgroup label="Dharmavaram Division (7)">
+                            <option value="Dharmavaram">Dharmavaram</option>
+                            <option value="Bathalapalli">Bathalapalli</option>
+                            <option value="Tadimarri">Tadimarri</option>
+                            <option value="Mudigubba">Mudigubba</option>
+                            <option value="Kanaganapalli">Kanaganapalli</option>
+                            <option value="Ramagiri">Ramagiri</option>
+                            <option value="CK Palli">CK Palli</option>
+                        </optgroup>
+                        <optgroup label="Kadiri Division (6)">
+                            <option value="Kadiri">Kadiri</option>
+                            <option value="N.P. Kunta">N.P. Kunta</option>
+                            <option value="Talupula">Talupula</option>
+                            <option value="Nallacheruvu">Nallacheruvu</option>
+                            <option value="Gandlapenta">Gandlapenta</option>
+                            <option value="Tanakal">Tanakal</option>
+                        </optgroup>
+                        <optgroup label="Madakasira Division (5)">
+                            <option value="Madakasira">Madakasira</option>
+                            <option value="Amarapuram">Amarapuram</option>
+                            <option value="Gudibanda">Gudibanda</option>
+                            <option value="Rolla">Rolla</option>
+                            <option value="Agali">Agali</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Present Status Filter -->
+                <div class="col-lg-2 col-md-4">
+                    <label for="status-filter" class="form-label small fw-semibold text-muted">Present Status</label>
+                    <select id="status-filter" class="form-select form-select-sm" style="height: 38px;" aria-label="Filter by status">
+                        <option value="All">All Statuses</option>
+                        <option value="Completed">Completed (37)</option>
+                        <option value="In Progress">In Progress (39)</option>
+                        <option value="Not Started">Not Started (14)</option>
+                        <option value="Tender Stage">Tender Stage (2)</option>
+                    </select>
                 </div>
 
                 <!-- Priority Sector -->
-                <div class="col-lg-3 col-md-6">
-                    <label for="sector-filter" class="form-label small fw-semibold text-muted">Priority Sector</label>
-                    <select id="sector-filter" class="form-select form-select-sm" aria-label="Filter by priority sector">
-                        <option value="All">All Statutory Sectors (Schedule VII)</option>
-                        <option value="Healthcare & Sanitation">1. Healthcare &amp; Sanitation (Item i)</option>
-                        <option value="Smart Education & Skills">2. Smart Education &amp; Skills (Item ii)</option>
-                        <option value="Gender Equality & Women Care">3. Gender Equality &amp; Women Care (Item iii)</option>
-                        <option value="Environmental Sustainability">4. Environmental Sustainability (Item iv)</option>
-                        <option value="Heritage & Culture">5. Heritage &amp; Culture (Item v)</option>
-                        <option value="Armed Forces & Veteran Welfare">6. Armed Forces &amp; Veteran Welfare (Item vi)</option>
-                        <option value="Rural & Olympic Sports">7. Rural &amp; Olympic Sports (Item vii)</option>
-                        <option value="Socio-Economic Welfare Funds">8. SC/ST &amp; Socio-Economic Welfare (Item viii)</option>
-                        <option value="Incubators, R&D & SDGs">9. Incubators, R&amp;D &amp; SDGs (Item ix)</option>
-                        <option value="Rural Development Projects">10. Rural Development Projects (Item x)</option>
-                        <option value="Slum Area Development">11. Slum Area Development (Item xi)</option>
-                        <option value="Disaster Management">12. Disaster Management (Item xii)</option>
+                <div class="col-lg-2 col-md-6">
+                    <label for="sector-filter" class="form-label small fw-semibold text-muted">Schedule VII Sector</label>
+                    <select id="sector-filter" class="form-select form-select-sm" style="height: 38px;" aria-label="Filter by priority sector">
+                        <option value="All">All Sectors</option>
+                        <option value="Healthcare & Sanitation">01. Healthcare &amp; Sanitation</option>
+                        <option value="Smart Education & Skills">02. Smart Education &amp; Skills</option>
+                        <option value="Gender Equality & Women Care">03. Gender Equality &amp; Women Care</option>
+                        <option value="Environmental Sustainability">04. Environmental Sustainability</option>
+                        <option value="Heritage & Culture">05. Heritage &amp; Culture</option>
+                        <option value="Rural & Olympic Sports">07. Rural &amp; Olympic Sports</option>
+                        <option value="Socio-Economic Welfare Funds">08. SC/ST &amp; Welfare Funds</option>
+                        <option value="Incubators, R&D & SDGs">09. Incubators, R&amp;D &amp; SDGs</option>
+                        <option value="Rural Development Projects">10. Rural Development</option>
                     </select>
                 </div>
 
-                <!-- Outlay Range -->
-                <div class="col-lg-2 col-md-4">
-                    <label for="budget-filter" class="form-label small fw-semibold text-muted">Budget Outlay</label>
-                    <select id="budget-filter" class="form-select form-select-sm" aria-label="Filter by budget outlay">
-                        <option value="All">All Budget Outlays</option>
-                        <option value="tier1">&lt; ₹25 Lakhs</option>
-                        <option value="tier2">₹25 Lakhs to ₹50 Lakhs</option>
-                        <option value="tier3">₹50 Lakhs to ₹1.00 Crore</option>
-                        <option value="tier4">&gt; ₹1.00 Crore</option>
-                    </select>
-                </div>
-
-                <!-- Priority Filter -->
-                <div class="col-lg-2 col-md-4">
-                    <label for="priority-filter" class="form-label small fw-semibold text-muted">Priority Level</label>
-                    <select id="priority-filter" class="form-select form-select-sm" aria-label="Filter by priority level">
-                        <option value="All">All Priorities</option>
-                        <option value="High Priority">High Priority</option>
-                        <option value="Medium Priority">Medium Priority</option>
-                    </select>
-                </div>
-
-                <!-- Reset button -->
-                <div class="col-lg-2 col-md-4 d-flex align-items-end">
-                    <button class="btn btn-outline-secondary btn-sm w-100 fw-bold py-1.5" onclick="resetProjectFilters()" title="Reset All Filters">
-                        <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+                <!-- Reset & hidden legacy hooks -->
+                <div class="col-lg-1 col-md-6 d-flex align-items-end">
+                    <input type="hidden" id="department-filter" value="All">
+                    <input type="hidden" id="budget-filter" value="All">
+                    <input type="hidden" id="priority-filter" value="All">
+                    <button type="button" class="btn btn-outline-secondary btn-sm w-100 fw-bold" style="height: 38px;" onclick="resetProjectFilters()" title="Reset All Filters">
+                        Reset
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Dynamic Project Cards Grid (Page 3 of Concept Note PDF) -->
+        <!-- Dynamic Project Cards Grid -->
         <div class="row g-4" id="project-bank-grid" aria-live="polite">
-            <!-- Populated via renderProjectCards -->
+            <!-- Populated via renderProjects -->
         </div>
     </main>
 
     <!-- Concept Note / DPR Detail Modal -->
     <div class="modal fade" id="dprModal" tabindex="-1" aria-labelledby="dprModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-content border rounded-3">
                 <div class="modal-header border-bottom px-4 py-3 bg-light">
                     <div>
-                        <h3 class="modal-title h5 fw-bold text-dark mb-1" id="dprModalLabel">Project Concept Note</h3>
-                        <span id="modalDprCode" class="badge bg-primary text-white" style="font-size: 0.72rem;">DPR-CODE</span>
+                        <span id="modalDprCode" class="dpr-code-tag d-block mb-1">DPR-CODE</span>
+                        <h3 class="modal-title h5 fw-bold text-dark mb-0" id="dprModalLabel">Project Concept Note</h3>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -154,15 +296,151 @@
                     <!-- Populated dynamically -->
                 </div>
                 <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
-                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1.5 fw-bold" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold" data-bs-dismiss="modal">Close</button>
                     <div class="d-flex gap-2">
-                        <button type="button" id="modalDownloadPdfBtn" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 fw-bold">
-                            <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF Brief
+                        <button type="button" id="modalDownloadPdfBtn" class="btn btn-sm btn-outline-primary px-3 py-1.5 fw-bold">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF Concept Brief
                         </button>
-                        <a href="index.html#partner-form" id="modalAdoptBtn" class="btn btn-sm btn-primary rounded-pill px-4 py-1.5 fw-bold text-nowrap">
-                            <i class="bi bi-handshake me-1"></i> Adopt This Project
+                        <a href="index.html#partner-form" id="modalAdoptBtn" class="btn btn-sm btn-primary px-3.5 py-1.5 fw-bold text-nowrap">
+                            Express Interest to Adopt
                         </a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 1: On-Website Departmental CSR Project Proposal Form -->
+    <div class="modal fade" id="deptProposalIntakeModal" tabindex="-1" aria-labelledby="deptProposalIntakeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border rounded-3">
+                <div class="modal-header border-bottom px-4 py-3 bg-light">
+                    <div>
+                        <span class="section-kicker mb-0">Official Line-Department Intake · Form CSR-DEPT-02</span>
+                        <h3 class="modal-title h5 fw-bold text-dark mb-0" id="deptProposalIntakeModalLabel">
+                            Submit Departmental CSR Project Proposal
+                        </h3>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="deptProjectIntakeForm" class="needs-validation" novalidate>
+                    <div class="modal-body p-4">
+                        <p class="small text-muted mb-3">
+                            Fill out this form to register a new departmental project proposal. Upon submission, the project will automatically appear under <strong>Available Projects to Contribute</strong> for CSR partner adoption.
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="dept_name" class="form-label small fw-semibold">Submitting Line Department *</label>
+                                <input type="text" class="form-control form-control-sm" id="dept_name" name="dept_name" placeholder="e.g. RWS&S, School Education, DM&HO Health" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="mandal_location" class="form-label small fw-semibold">Target Mandal(s) / Division *</label>
+                                <input type="text" class="form-control form-control-sm" id="mandal_location" name="mandal_location" placeholder="e.g. Puttaparthi, Penukonda, Kadiri" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="project_title" class="form-label small fw-semibold">Project Proposal Title *</label>
+                                <input type="text" class="form-control form-control-sm" id="project_title" name="project_title" placeholder="e.g. Solar-Powered RO Drinking Water Plant & Digital Classroom Block" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="schedule_sector" class="form-label small fw-semibold">Schedule VII Priority Sector *</label>
+                                <select class="form-select form-select-sm" id="schedule_sector" name="schedule_sector" required>
+                                    <option value="Healthcare & Sanitation">01. Healthcare &amp; Sanitation (Item i)</option>
+                                    <option value="Smart Education & Skills">02. Smart Education &amp; Skills (Item ii)</option>
+                                    <option value="Gender Equality & Women Care">03. Gender Equality &amp; Women Care (Item iii)</option>
+                                    <option value="Environmental Sustainability">04. Environmental Sustainability (Item iv)</option>
+                                    <option value="Heritage & Culture">05. Heritage &amp; Culture (Item v)</option>
+                                    <option value="Armed Forces & Veteran Welfare">06. Armed Forces &amp; Veteran Welfare (Item vi)</option>
+                                    <option value="Rural & Olympic Sports">07. Rural &amp; Olympic Sports (Item vii)</option>
+                                    <option value="Socio-Economic Welfare Funds">08. SC/ST &amp; Socio-Economic Welfare (Item viii)</option>
+                                    <option value="Incubators, R&D & SDGs">09. Incubators, R&amp;D &amp; SDGs (Item ix)</option>
+                                    <option value="Rural Development Projects">10. Rural Development Projects (Item x)</option>
+                                    <option value="Slum Area Development">11. Slum Area Development (Item xi)</option>
+                                    <option value="Disaster Management">12. Disaster Management (Item xii)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="budget_outlay" class="form-label small fw-semibold">Indicative Outlay *</label>
+                                <input type="text" class="form-control form-control-sm" id="budget_outlay" name="budget_outlay" placeholder="e.g. ₹65.00 Lakhs" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="priority_level" class="form-label small fw-semibold">Priority Level *</label>
+                                <select class="form-select form-select-sm" id="priority_level" name="priority_level" required>
+                                    <option value="High Priority">High Priority</option>
+                                    <option value="Medium Priority">Medium Priority</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="target_beneficiaries" class="form-label small fw-semibold">Target Beneficiaries Count &amp; Profile *</label>
+                                <input type="text" class="form-control form-control-sm" id="target_beneficiaries" name="target_beneficiaries" placeholder="e.g. 2,400 rural students across 8 Zilla Parishad High Schools" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="technical_components" class="form-label small fw-semibold">Technical Scope &amp; Key Components *</label>
+                                <textarea class="form-control form-control-sm" id="technical_components" name="technical_components" rows="2" placeholder="Itemized civil works, equipment specifications, and implementation scope" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="expected_outcomes" class="form-label small fw-semibold">Expected Measurable Development Outcomes *</label>
+                                <textarea class="form-control form-control-sm" id="expected_outcomes" name="expected_outcomes" rows="2" placeholder="Quantifiable community impact and monitoring indicators" required></textarea>
+                            </div>
+                        </div>
+                        <div id="deptFormModalStatus" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" id="deptFormSubmitBtn" class="btn btn-sm btn-primary px-4 py-2 fw-bold">
+                            Publish Proposal to Available Projects
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Embedded Google Form Viewer Modal -->
+    <div class="modal fade" id="embeddedGoogleFormModal" tabindex="-1" aria-labelledby="embeddedGoogleFormModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border rounded-3">
+                <div class="modal-header border-bottom px-4 py-3 bg-light">
+                    <div>
+                        <span class="section-kicker mb-0">Live Embedded Google Form</span>
+                        <h3 class="modal-title h5 fw-bold text-dark mb-0" id="embeddedGoogleFormModalLabel">
+                            Departmental CSR Project Proposal Google Form
+                        </h3>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 px-1">
+                        <span class="small text-muted">
+                            After submitting the Google Form below, click <strong>Sync Form Responses to Available Projects</strong> to publish the response immediately.
+                        </span>
+                        <button type="button" id="btn-sync-after-embedded-submit" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold">
+                            <i class="bi bi-arrow-repeat me-1"></i> Sync Form Responses to Available Projects
+                        </button>
+                    </div>
+                    <iframe id="embeddedGoogleFormIframe" class="google-form-embed-frame" title="Embedded Departmental CSR Google Form" src="about:blank"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Mandatory User Confirmation Modal before Mutating Google Workspace Operations -->
+    <div class="modal fade" id="workspaceConfirmModal" tabindex="-1" aria-labelledby="workspaceConfirmModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border rounded-3">
+                <div class="modal-header border-bottom px-4 py-3 bg-light">
+                    <h3 class="modal-title h6 fw-bold text-dark mb-0" id="workspaceConfirmModalTitle">
+                        Confirm Google Workspace Action
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="workspaceConfirmModalDesc">
+                    <!-- Populated dynamically -->
+                </div>
+                <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
+                    <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="workspaceConfirmModalBtn" class="btn btn-sm btn-primary px-3.5 py-1.5 fw-bold">
+                        Confirm &amp; Proceed
+                    </button>
                 </div>
             </div>
         </div>
@@ -173,7 +451,7 @@
     <!-- Footer End -->
 
     <!-- Back to top button -->
-    <a href="#main-content" class="btn btn-primary rounded-circle btn-lg-square back-to-top" aria-label="Back to top">
+    <a href="#main-content" class="btn btn-primary btn-lg-square back-to-top" aria-label="Back to top">
         <i class="bi bi-arrow-up" aria-hidden="true"></i>
     </a>
 
@@ -185,182 +463,87 @@
     <script src="js/pdf-generator.js"></script>
     <script src="js/csr-client.js"></script>
     <script src="js/csr-api.js"></script>
-    <script src="main.js"></script>
+    <script src="main.js?v=20261125"></script>
 
     <script>
         let allProjects = [];
 
-        // Fallback verified proposals adhering to the Concept Note PDF (Zero company names - All 12 Statutory Sectors)
         const DEFAULT_PROPOSALS = [
             {
                 id: 1,
-                title: "Safe RO Drinking Water Hubs & Community Nutrition Centers",
-                mandal: "Kadiri & NP Kunta",
-                sector: "Healthcare & Sanitation",
-                budget: "₹1.50 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "15,000 rural residents across fluorosis habitations",
-                priority: "High Priority",
-                components: "15 community solar-powered RO water filtration hubs, 2,000 LPH treatment plants, automated smart-card dispensing, nutrition counseling suites",
-                outcomes: "100% elimination of water-borne and fluorosis-induced ailments, assured potable water security",
-                dpr_code: "DPR-WTR-01"
-            },
-            {
-                id: 2,
-                title: "Smart Digital High Schools, STEM Labs & EV Skill Hub",
-                mandal: "Penukonda & Puttaparthi",
+                fund_type: "CSR",
+                dpr_code: "CSR-01",
+                constituency: "Penukonda",
+                mandal: "Penukonda",
+                title: "Construction of Additional Classrooms at ZPHS, Penukonda",
+                sponsor: "KIA India Pvt. Ltd.",
+                department: "School Education & APEWIDC",
                 sector: "Smart Education & Skills",
-                budget: "₹2.00 Crores",
-                sponsor: "In Progress",
-                status: "In Progress",
-                beneficiaries: "2,500 students & 400 youth trainees",
+                budget: "₹1.50 Crores (₹150.00 L)",
+                estimated_cost_lakhs: 150.00,
+                expenditure_lakhs: 150.00,
+                balance_lakhs: 0.00,
+                status: "Completed",
+                remarks: "Handed over",
                 priority: "High Priority",
-                components: "Interactive smart digital panels across 25 ZP schools, STEM robotics kits, high-speed computer labs, EV technician diagnostics workstations",
-                outcomes: "Measurable jump in secondary board STEM results, 100% digital literacy, certified EV technician employability",
-                dpr_code: "DPR-EDU-02"
+                components: "CSR Sanctioned Work · Agency/Donor: KIA India Pvt. Ltd. · Executing Dept: School Education & APEWIDC. Present Status: Completed (Handed over).",
+                outcomes: "Est. Cost ₹150.00 Lakhs | Expenditure Incurred ₹150.00 Lakhs | Balance ₹0.00 Lakhs."
             },
             {
                 id: 3,
-                title: "Working Women Hostels & Senior Citizen Daycare Homes",
-                mandal: "Dharmavaram",
-                sector: "Gender Equality & Women Care",
-                budget: "₹1.20 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "450 women weavers & 120 senior citizens",
-                priority: "High Priority",
-                components: "Safe residential hostel accommodation, hygienic dining halls, solar hot water geysers, medical emergency room, daycare recreational wing",
-                outcomes: "Safe working environment for silk artisan women, dignified elderly care, reduced socioeconomic inequality",
-                dpr_code: "DPR-WLF-03"
-            },
-            {
-                id: 4,
-                title: "Soil-Water Conservation & Solar Micro-Grid Network",
-                mandal: "NP Kunta & Mudigubba",
-                sector: "Environmental Sustainability",
-                budget: "₹1.80 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "8,000 farming households & 20 public facilities",
-                priority: "Medium Priority",
-                components: "Check-dam watershed catchment treatment, rooftop solar micro-grids with lithium-ion storage, automated soil monitors",
-                outcomes: "1.8m groundwater table recharge, 120 metric tons CO2 offset annually, uninterrupted green power for rural institutions",
-                dpr_code: "DPR-ENV-04"
-            },
-            {
-                id: 5,
-                title: "Lepakshi Heritage Restoration & E-Library Network",
-                mandal: "Lepakshi",
-                sector: "Heritage & Culture",
-                budget: "₹85.00 Lakhs",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "35,000 annual visitors & 1,200 local students",
-                priority: "Medium Priority",
-                components: "Heritage corridor illumination, artisan craft facilitation kiosk, digital archive library, tourist eco-amenities",
-                outcomes: "Preservation of historical Vijayanagara monuments, cultural education, livelihood boost for local craft clusters",
-                dpr_code: "DPR-HRT-05"
-            },
-            {
-                id: 6,
-                title: "Armed Forces Veterans & Veer Nari Welfare Facilities",
-                mandal: "Puttaparthi",
-                sector: "Armed Forces & Veteran Welfare",
-                budget: "₹50.00 Lakhs",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "850 ex-servicemen & widows",
-                priority: "Medium Priority",
-                components: "Nodal health and rehabilitation clinic, legal aid desk, counseling suites, skill retraining lab for dependents",
-                outcomes: "Assured medical rehabilitation, dignified pension assistance, employment transition for military families",
-                dpr_code: "DPR-VET-06"
-            },
-            {
-                id: 7,
-                title: "Rural Sports Training Complex & Paralympic Coaching",
-                mandal: "Dharmavaram & Penukonda",
-                sector: "Rural & Olympic Sports",
-                budget: "₹75.00 Lakhs",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "1,500 rural youth athletes",
-                priority: "High Priority",
-                components: "400m synthetic running track, multi-sport indoor hall, para-athlete coaching equipment, athletic nutrition clinic",
-                outcomes: "Grassroots athletic talent development, district-level sports tournaments, inclusive para-sport participation",
-                dpr_code: "DPR-SPT-07"
-            },
-            {
-                id: 8,
-                title: "SC & ST Welfare Hostels Sanitation & Living Infrastructure",
-                mandal: "District-wide (42 Hostels)",
-                sector: "Socio-Economic Welfare Funds",
-                budget: "₹1.10 Crores",
-                sponsor: "In Progress",
+                fund_type: "CSR",
+                dpr_code: "CSR-03",
+                constituency: "Hindupur",
+                mandal: "Hindupur",
+                title: "Upgradation of Dialysis Unit at District Hospital, Hindupur",
+                sponsor: "BEL (Bharat Electronics Ltd.)",
+                department: "Medical, Health & APMSIDC",
+                sector: "Healthcare & Sanitation",
+                budget: "₹1.20 Crores (₹120.00 L)",
+                estimated_cost_lakhs: 120.00,
+                expenditure_lakhs: 85.00,
+                balance_lakhs: 35.00,
                 status: "In Progress",
-                beneficiaries: "3,200 residential students",
+                remarks: "Equipment installation",
                 priority: "High Priority",
-                components: "Commercial RO drinking water plants, solar hot water systems, modern student dormitories, hygienic tiled sanitation blocks",
-                outcomes: "Dignified living conditions, 100% elimination of skin and water-borne infections, improved academic retention",
-                dpr_code: "DPR-SCST-08"
+                components: "CSR Sanctioned Work · Agency/Donor: BEL (Bharat Electronics Ltd.) · Executing Dept: Medical, Health & APMSIDC. Present Status: In Progress (Equipment installation).",
+                outcomes: "Est. Cost ₹120.00 Lakhs | Expenditure Incurred ₹85.00 Lakhs | Balance ₹35.00 Lakhs."
             },
             {
-                id: 9,
-                title: "Rural AgTech Incubator & Sustainable Farming Research",
-                mandal: "Puttaparthi & Gorantla",
-                sector: "Incubators, R&D & SDGs",
-                budget: "₹2.50 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "12,000 small and marginal dryland farmers",
-                priority: "Medium Priority",
-                components: "Soil IoT testing labs, climate-resilient seed trial beds, drone spraying demonstration, farmer producer center",
-                outcomes: "22% reduction in farm input costs, adoption of drought-hardy millets, scientific farming advice dissemination",
-                dpr_code: "DPR-RND-09"
-            },
-            {
-                id: 10,
-                title: "All-Weather Rural Connectivity, Solar Lighting & Water",
-                mandal: "Hindupur & Somandepalli",
-                sector: "Rural Development Projects",
-                budget: "₹3.00 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "18,000 rural residents",
+                id: 34,
+                fund_type: "P4",
+                dpr_code: "P4-01",
+                constituency: "Puttaparthi",
+                mandal: "Puttaparthi",
+                title: "Skill Development & Livelihood Adoption for 100 Bangaru Kutumbams",
+                sponsor: "Sri Sathya Sai Central Trust",
+                department: "DRDA & Skill Development (P4)",
+                sector: "Smart Education & Skills",
+                budget: "₹45.00 Lakhs",
+                estimated_cost_lakhs: 45.00,
+                expenditure_lakhs: 30.00,
+                balance_lakhs: 15.00,
+                status: "In Progress",
+                remarks: "Training ongoing",
                 priority: "High Priority",
-                components: "Village approach roads, solar smart streetlights, underground drainage bio-filters, community waste disposal",
-                outcomes: "Year-round transport connectivity, public safety, reduction in stagnant vector breeding sites",
-                dpr_code: "DPR-RUR-10"
-            },
-            {
-                id: 11,
-                title: "Municipal Slum Habitations Drainage & Housing Upgrades",
-                mandal: "Kadiri & Hindupur",
-                sector: "Slum Area Development",
-                budget: "₹1.40 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "6,500 urban poor residents",
-                priority: "High Priority",
-                components: "Closed masonry storm drains, paved internal lanes, shared community water points, solid waste segregation units",
-                outcomes: "Eradication of monsoon waterlogging, improved sanitation indices, dignified urban living",
-                dpr_code: "DPR-SLM-11"
-            },
-            {
-                id: 12,
-                title: "Drought Mitigation Check-Dams & Multi-Purpose Shelters",
-                mandal: "Bukkapatnam & Amadagur",
-                sector: "Disaster Management",
-                budget: "₹1.60 Crores",
-                sponsor: "Open for Adoption",
-                status: "Proposed",
-                beneficiaries: "9,200 residents in drought-vulnerable blocks",
-                priority: "High Priority",
-                components: "8 cascading stone check-dams, cyclone & disaster response shelters, emergency solar power backup, medical stores",
-                outcomes: "Sub-surface water conservation, safe emergency sheltering during flash floods, assured community resilience",
-                dpr_code: "DPR-DIS-12"
+                components: "P4 Sanctioned Work · Agency/Donor: Sri Sathya Sai Central Trust · Executing Dept: DRDA & Skill Development (P4). Present Status: In Progress (Training ongoing).",
+                outcomes: "Est. Cost ₹45.00 Lakhs | Expenditure Incurred ₹30.00 Lakhs | Balance ₹15.00 Lakhs."
             }
         ];
+
+        const SECTOR_SHORTHAND_MAP = {
+            "education": "Smart Education & Skills",
+            "skill": "Smart Education & Skills",
+            "healthcare": "Healthcare & Sanitation",
+            "drinking water": "Healthcare & Sanitation",
+            "anganwadi": "Gender Equality & Women Care",
+            "welfare": "Socio-Economic Welfare Funds",
+            "women": "Gender Equality & Women Care",
+            "livelihoods": "Gender Equality & Women Care",
+            "environmental": "Environmental Sustainability",
+            "solar": "Environmental Sustainability",
+            "rural": "Rural Development Projects"
+        };
 
         async function initProjectBank() {
             try {
@@ -371,29 +554,38 @@
                 } else {
                     allProjects = DEFAULT_PROPOSALS;
                 }
-            } catch (e) {
+            } catch (_e) {
                 allProjects = DEFAULT_PROPOSALS;
             }
 
-            // Read URL params if passed from Opportunity Matcher
             const params = new URLSearchParams(window.location.search);
             const initialSector = params.get('sector');
             const initialBudget = params.get('budget');
+            const initialFund = params.get('fund');
 
-            if (initialSector && initialSector !== 'all') {
+            if (initialSector && initialSector.toLowerCase() !== 'all') {
                 const sectorSelect = document.getElementById('sector-filter');
                 if (sectorSelect) {
+                    const lower = initialSector.toLowerCase().trim();
+                    const mappedTarget = SECTOR_SHORTHAND_MAP[lower] || initialSector;
                     for (let opt of sectorSelect.options) {
-                        if (opt.value.toLowerCase().includes(initialSector.toLowerCase())) {
+                        if (
+                            opt.value.toLowerCase() === mappedTarget.toLowerCase() ||
+                            opt.value.toLowerCase().includes(lower)
+                        ) {
                             sectorSelect.value = opt.value;
                             break;
                         }
                     }
                 }
             }
-            if (initialBudget && initialBudget !== 'all') {
+            if (initialBudget && initialBudget.toLowerCase() !== 'all') {
                 const budgetSelect = document.getElementById('budget-filter');
                 if (budgetSelect) budgetSelect.value = initialBudget;
+            }
+            if (initialFund && initialFund.toLowerCase() !== 'all') {
+                const fundSelect = document.getElementById('fund-filter');
+                if (fundSelect) fundSelect.value = initialFund.toUpperCase();
             }
 
             applyFilters();
@@ -401,26 +593,69 @@
 
         function applyFilters() {
             const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const fundFilter = document.getElementById('fund-filter')?.value || 'All';
+            const mandalFilter = document.getElementById('mandal-filter')?.value || 'All';
+            const statusFilter = document.getElementById('status-filter')?.value || 'All';
+            const deptFilter = document.getElementById('department-filter')?.value || 'All';
             const sector = document.getElementById('sector-filter')?.value || 'All';
             const budgetTier = document.getElementById('budget-filter')?.value || 'All';
             const priority = document.getElementById('priority-filter')?.value || 'All';
 
             const filtered = allProjects.filter(p => {
-                const matchesQuery = !query ||
-                    p.title.toLowerCase().includes(query) ||
-                    p.mandal.toLowerCase().includes(query) ||
-                    p.sector.toLowerCase().includes(query) ||
-                    (p.components && p.components.toLowerCase().includes(query));
+                const pTitle = (p.title || '').toLowerCase();
+                const pMandal = (p.mandal || '').toLowerCase();
+                const pConst = (p.constituency || '').toLowerCase();
+                const pSector = (p.sector || '').toLowerCase();
+                const pDept = (p.department || '').toLowerCase();
+                const pSponsor = (p.sponsor || '').toLowerCase();
+                const pFund = (p.fund_type || '').toLowerCase();
+                const pStatus = (p.status || '').toLowerCase();
+                const pDpr = (p.dpr_code || '').toLowerCase();
+                const pComp = (p.components || '').toLowerCase();
+                const pOut = (p.outcomes || '').toLowerCase();
 
-                const matchesSector = sector === 'All' || p.sector.toLowerCase().includes(sector.toLowerCase().split('&')[0].trim());
+                const matchesQuery = !query ||
+                    pTitle.includes(query) ||
+                    pMandal.includes(query) ||
+                    pConst.includes(query) ||
+                    pDept.includes(query) ||
+                    pSponsor.includes(query) ||
+                    pFund.includes(query) ||
+                    pSector.includes(query) ||
+                    pDpr.includes(query) ||
+                    pComp.includes(query) ||
+                    pOut.includes(query);
+
+                const matchesFund = fundFilter === 'All' || pFund === fundFilter.toLowerCase();
+                const matchesStatus = statusFilter === 'All' || pStatus === statusFilter.toLowerCase();
+
+                let matchesMandal = true;
+                if (mandalFilter !== 'All') {
+                    const mNorm = mandalFilter.toLowerCase().replace(/\./g, '').trim();
+                    const pMandalNorm = pMandal.replace(/\./g, '');
+                    matchesMandal =
+                        pMandalNorm.includes(mNorm) ||
+                        pMandalNorm.includes('various mandals') ||
+                        pMandalNorm.includes('all 32 mandals');
+                }
+
+                let matchesDept = true;
+                if (deptFilter !== 'All') {
+                    const dNorm = deptFilter.toLowerCase().trim();
+                    matchesDept = pDept.includes(dNorm) || pSector.includes(dNorm);
+                }
+
+                const matchesSector = sector === 'All' || pSector.includes(sector.toLowerCase().split('&')[0].trim());
                 const matchesPriority = priority === 'All' || p.priority === priority;
 
                 let matchesBudget = true;
                 if (budgetTier !== 'All') {
-                    const budgetStr = p.budget.replace(/[^0-9.]/g, '');
-                    const num = parseFloat(budgetStr) || 0;
-                    const isCrores = p.budget.toLowerCase().includes('crore');
-                    const valInLakhs = isCrores ? num * 100 : num;
+                    const valInLakhs = typeof p.estimated_cost_lakhs === 'number'
+                        ? p.estimated_cost_lakhs
+                        : (() => {
+                            const num = parseFloat((p.budget || '').replace(/[^0-9.]/g, '')) || 0;
+                            return (p.budget || '').toLowerCase().includes('crore') ? num * 100 : num;
+                        })();
 
                     if (budgetTier === 'tier1') matchesBudget = valInLakhs < 25;
                     else if (budgetTier === 'tier2') matchesBudget = valInLakhs >= 25 && valInLakhs <= 50;
@@ -428,7 +663,7 @@
                     else if (budgetTier === 'tier4') matchesBudget = valInLakhs > 100;
                 }
 
-                return matchesQuery && matchesSector && matchesPriority && matchesBudget;
+                return matchesQuery && matchesFund && matchesStatus && matchesMandal && matchesDept && matchesSector && matchesPriority && matchesBudget;
             });
 
             renderProjects(filtered);
@@ -439,58 +674,85 @@
             const countLabel = document.getElementById('results-count');
 
             if (countLabel) {
-                countLabel.textContent = `Showing ${projects.length} Verified ${projects.length === 1 ? 'Proposal' : 'Proposals'}`;
+                countLabel.textContent = `Showing ${projects.length} of ${allProjects.length} Register Entries (92 Total Works)`;
             }
 
             if (!container) return;
 
             if (projects.length === 0) {
                 container.innerHTML = `
-                    <div class="col-12 text-center py-5">
-                        <i class="bi bi-folder-x display-4 text-muted mb-3 d-block"></i>
-                        <h3 class="h5 fw-bold text-dark">No Matching Proposals Found</h3>
-                        <p class="text-muted small">Try adjusting your filters or search keywords to view other verified proposals.</p>
-                        <button class="btn btn-sm btn-outline-primary rounded-pill px-4" onclick="resetProjectFilters()">Reset Filters</button>
+                    <div class="col-12 text-center py-5 bg-white rounded-3 border">
+                        <h3 class="h5 fw-bold text-dark mb-1">No Matching Sanctioned Works Found</h3>
+                        <p class="text-muted small mb-3 mx-auto">Adjust the fund category, mandal, status, or keyword query to view other CSR, DMF, or P4 entries.</p>
+                        <button type="button" class="btn btn-sm btn-outline-primary px-4" onclick="resetProjectFilters()">Reset All Filters</button>
                     </div>`;
                 return;
             }
 
             container.innerHTML = projects.map(p => {
-                const isHigh = p.priority === 'High Priority';
+                const fundLabel = p.fund_type ? `${p.fund_type} Fund` : 'Dept. Proposal';
+                const statusText = p.status || 'Sanctioned';
+                const statusClass =
+                    statusText === 'Completed'
+                        ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-25'
+                        : statusText === 'In Progress'
+                        ? 'bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25'
+                        : 'bg-warning bg-opacity-10 text-dark border border-warning border-opacity-25';
+
+                const sponsorText = p.sponsor && p.sponsor !== 'Open for Adoption' ? p.sponsor : 'Open for CSR / P4 Adoption';
+                const estDisplay = typeof p.estimated_cost_lakhs === 'number'
+                    ? `₹${p.estimated_cost_lakhs.toFixed(2)} Lakhs`
+                    : p.budget;
+                const expBalDisplay = typeof p.expenditure_lakhs === 'number'
+                    ? `₹${p.expenditure_lakhs.toFixed(2)} L Exp · ₹${Number(p.balance_lakhs || 0).toFixed(2)} L Bal`
+                    : (p.beneficiaries || 'Community Wide');
+
+                const locLabel = p.constituency && p.constituency !== p.mandal
+                    ? `${p.mandal} (${p.constituency} Const.)`
+                    : p.mandal;
+
+                const deptBadge = p.department
+                    ? `<span class="dept-source-badge ms-1"><i class="bi bi-building-check"></i> ${p.department}</span>`
+                    : '';
+
                 return `
                 <div class="col-lg-6">
                     <div class="pdf-project-card">
-                        <span class="priority-badge ${isHigh ? 'priority-high' : 'priority-medium'}">${p.priority || 'High Priority'}</span>
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1.5">
+                            <span class="dpr-code-tag">${p.dpr_code || 'DPR-SSS'} · ${fundLabel}</span>
+                            <span class="badge ${statusClass}" style="font-size: 0.7rem;">${statusText}${p.remarks ? ' · ' + p.remarks : ''}</span>
+                        </div>
                         <h3 class="project-title">${p.title}</h3>
-                        <div class="project-meta">
-                            <span class="text-primary fw-semibold"><i class="bi bi-tag-fill me-1"></i>${p.sector}</span>
-                            <span class="mx-2">•</span>
-                            <span><i class="bi bi-geo-alt-fill me-1"></i>${p.mandal}</span>
+                        <div class="project-meta d-flex flex-wrap align-items-center gap-1">
+                            <span class="fw-semibold text-dark">${sponsorText}</span>
+                            <span class="mx-1">·</span>
+                            <span>${locLabel}</span>
+                            ${deptBadge}
                         </div>
                         <div class="pdf-metric-grid">
                             <div>
-                                <span class="pdf-metric-lbl">Indicative Project Cost</span>
-                                <span class="pdf-metric-val">${p.budget}</span>
+                                <span class="pdf-metric-lbl">Estimated Cost</span>
+                                <span class="pdf-metric-val">${estDisplay}</span>
                             </div>
                             <div>
-                                <span class="pdf-metric-lbl">Indicative Beneficiaries</span>
-                                <span class="pdf-metric-val">${p.beneficiaries || 'Community Wide'}</span>
+                                <span class="pdf-metric-lbl">Expenditure &amp; Balance</span>
+                                <span class="pdf-metric-val" style="font-size: 0.92rem;">${expBalDisplay}</span>
                             </div>
                         </div>
                         <div class="pdf-project-specs">
-                            <p class="mb-2"><strong>Components:</strong> ${p.components || 'Equipment & infrastructure upgrades.'}</p>
-                            <p class="mb-0"><strong>Expected Outcomes:</strong> ${p.outcomes || 'Measurable social & community impact.'}</p>
+                            <p class="mb-2"><strong>Work Scope &amp; Agency:</strong> ${p.components || 'Departmental engineering & equipment works.'}</p>
+                            <p class="mb-0"><strong>Financial &amp; Sector Status:</strong> ${p.sector} · ${p.outcomes || 'District Collectorate tracked.'}</p>
                         </div>
                         <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
-                            <span class="badge bg-light text-primary border" style="font-size: 0.72rem;">
-                                <i class="bi bi-file-earmark-code me-1"></i>${p.dpr_code || 'DPR-VERIFIED'}
+                            <span class="dpr-code-tag">
+                                ${p.source || '27.08.2026 Statement'}
                             </span>
                             <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1.5 fw-bold text-nowrap" onclick="openDprModal(${p.id})">
-                                    <i class="bi bi-file-text me-1"></i> Concept Note
+                                <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold text-nowrap" onclick="openDprModal(${p.id})">
+                                    Work Brief &amp; PDF
                                 </button>
-                                <a href="index.html#partner-form" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-bold text-nowrap" onclick="setAdoptProject('${p.title.replace(/'/g, "\\'")}', '${p.sector}')">
-                                    <i class="bi bi-handshake me-1"></i> Adopt Project
+                                <a href="index.html#partner-form" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold text-nowrap" onclick="setAdoptProject('${String((p.dpr_code ? p.dpr_code + ': ' : '') + p.title).replace(/'/g, "\\'")}', '${String(p.sector).replace(/'/g, "\\'")}')">
+                                    ${statusText === 'Completed' ? 'Scale / Replicate' : 'Contribute / Co-Fund'}
                                 </a>
                             </div>
                         </div>
@@ -499,6 +761,13 @@
             }).join('');
         }
 
+        window.updateProjectBankData = function (updatedProjects) {
+            if (Array.isArray(updatedProjects) && updatedProjects.length > 0) {
+                allProjects = updatedProjects;
+                applyFilters();
+            }
+        };
+
         let selectedProjectForModal = null;
 
         function openDprModal(id) {
@@ -506,45 +775,57 @@
             if (!p) return;
             selectedProjectForModal = p;
 
-            document.getElementById('modalDprCode').textContent = p.dpr_code || `DPR-SSS-${p.id}`;
+            document.getElementById('modalDprCode').textContent = `${p.dpr_code || 'DPR-SSS-' + p.id} · ${p.fund_type || 'CSR'} Fund · ${p.status || 'Sanctioned'}`;
             document.getElementById('dprModalLabel').textContent = p.title;
 
+            const estDisplay = typeof p.estimated_cost_lakhs === 'number' ? `₹${p.estimated_cost_lakhs.toFixed(2)} Lakhs` : p.budget;
+            const expDisplay = typeof p.expenditure_lakhs === 'number' ? `₹${p.expenditure_lakhs.toFixed(2)} Lakhs` : '—';
+            const balDisplay = typeof p.balance_lakhs === 'number' ? `₹${p.balance_lakhs.toFixed(2)} Lakhs` : '—';
+
             document.getElementById('dprModalContent').innerHTML = `
-                <div class="mb-3 pb-3 border-bottom">
-                    <span class="badge bg-light text-primary border me-2">${p.sector}</span>
-                    <span class="badge bg-light text-dark border me-2"><i class="bi bi-geo-alt-fill me-1"></i>${p.mandal}</span>
-                    <span class="badge ${p.priority === 'High Priority' ? 'bg-danger text-white' : 'bg-warning text-dark'}">${p.priority}</span>
+                <div class="mb-3 pb-2 border-bottom small text-muted">
+                    <strong class="text-dark">Donor / Agency:</strong> ${p.sponsor || 'District CSR Cell'}
+                    <span class="mx-2">·</span>
+                    <strong class="text-dark">Constituency / Mandal:</strong> ${p.constituency || p.mandal} / ${p.mandal}
+                    <span class="mx-2">·</span>
+                    <strong class="text-dark">Executing Dept:</strong> ${p.department || 'District Line Dept'}
                 </div>
                 <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <div class="p-3 bg-light rounded-3">
-                            <small class="text-muted d-block">Estimated Budget Outlay</small>
-                            <strong class="fs-5 text-navy">${p.budget}</strong>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Estimated Cost</small>
+                            <strong class="fs-5 text-dark" style="font-variant-numeric: tabular-nums;">${estDisplay}</strong>
                         </div>
                     </div>
-                    <div class="col-6">
-                        <div class="p-3 bg-light rounded-3">
-                            <small class="text-muted d-block">Target Beneficiaries</small>
-                            <strong class="fs-5 text-navy">${p.beneficiaries || 'Community'}</strong>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Expenditure Incurred</small>
+                            <strong class="fs-5 text-success" style="font-variant-numeric: tabular-nums;">${expDisplay}</strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded-3 border">
+                            <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Balance Available</small>
+                            <strong class="fs-5 text-primary" style="font-variant-numeric: tabular-nums;">${balDisplay}</strong>
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <h4 class="h6 fw-bold text-dark">Proposed Scope &amp; Components</h4>
-                    <p class="small text-muted mb-0">${p.components || 'Detailed project DPR with cost estimates available.'}</p>
+                    <h4 class="h6 fw-bold text-dark mb-1">Present Status &amp; Remarks</h4>
+                    <p class="small text-muted mb-0">${p.status || 'Sanctioned'} — ${p.remarks || 'Active Collectorate tracking'} (${p.sector})</p>
                 </div>
                 <div class="mb-3">
-                    <h4 class="h6 fw-bold text-dark">Measurable Development Outcomes</h4>
-                    <p class="small text-muted mb-0">${p.outcomes || 'Measurable social impact monitored by District Administration.'}</p>
+                    <h4 class="h6 fw-bold text-dark mb-1">Work Scope &amp; Financial Abstract</h4>
+                    <p class="small text-muted mb-0">${p.components || 'Detailed engineering & financial specifications verified by District Collectorate.'}</p>
                 </div>
-                <div class="p-3 bg-light rounded-3 border">
-                    <small class="text-muted d-block mb-1">Implementation Department</small>
-                    <strong class="text-dark">Sri Sathya Sai District CSR Cell &bull; Facilitated under District Collectorate</strong>
+                <div class="p-3 bg-light rounded-3 border small">
+                    <span class="text-muted d-block">Source Authority</span>
+                    <strong class="text-dark">${p.source || 'District CSR, DMF & P4 Statement (27.08.2026)'} · Office of the District Collector, Puttaparthi</strong>
                 </div>
             `;
 
             document.getElementById('modalAdoptBtn').onclick = () => {
-                setAdoptProject(p.title, p.sector);
+                setAdoptProject(`${p.dpr_code ? p.dpr_code + ': ' : ''}${p.title}`, p.sector);
             };
 
             const modal = new bootstrap.Modal(document.getElementById('dprModal'));
@@ -554,20 +835,35 @@
         function setAdoptProject(title, sector) {
             try {
                 localStorage.setItem('eoi_prefill_project', JSON.stringify({ title, sector }));
-            } catch (e) {}
+            } catch (_e) {}
             window.location.href = 'index.html#partner-form';
         }
 
         function resetProjectFilters() {
-            document.getElementById('search-input').value = '';
-            document.getElementById('sector-filter').value = 'All';
-            document.getElementById('budget-filter').value = 'All';
-            document.getElementById('priority-filter').value = 'All';
+            const searchEl = document.getElementById('search-input');
+            const fundEl = document.getElementById('fund-filter');
+            const mandalEl = document.getElementById('mandal-filter');
+            const statusEl = document.getElementById('status-filter');
+            const deptEl = document.getElementById('department-filter');
+            const sectorEl = document.getElementById('sector-filter');
+            const budgetEl = document.getElementById('budget-filter');
+            const prioEl = document.getElementById('priority-filter');
+            if (searchEl) searchEl.value = '';
+            if (fundEl) fundEl.value = 'All';
+            if (mandalEl) mandalEl.value = 'All';
+            if (statusEl) statusEl.value = 'All';
+            if (deptEl) deptEl.value = 'All';
+            if (sectorEl) sectorEl.value = 'All';
+            if (budgetEl) budgetEl.value = 'All';
+            if (prioEl) prioEl.value = 'All';
             applyFilters();
         }
 
-        // Attach event listeners
         document.getElementById('search-input')?.addEventListener('input', applyFilters);
+        document.getElementById('fund-filter')?.addEventListener('change', applyFilters);
+        document.getElementById('mandal-filter')?.addEventListener('change', applyFilters);
+        document.getElementById('status-filter')?.addEventListener('change', applyFilters);
+        document.getElementById('department-filter')?.addEventListener('change', applyFilters);
         document.getElementById('sector-filter')?.addEventListener('change', applyFilters);
         document.getElementById('budget-filter')?.addEventListener('change', applyFilters);
         document.getElementById('priority-filter')?.addEventListener('change', applyFilters);
@@ -578,44 +874,48 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
 
-            doc.setFontSize(18);
-            doc.text("Sri Sathya Sai District CSR Connect", 15, 20);
-            doc.setFontSize(11);
-            doc.text("Official District Administration Development Proposal", 15, 28);
-            doc.setLineWidth(0.5);
-            doc.line(15, 32, 195, 32);
-
-            doc.setFontSize(14);
-            doc.text(p.title, 15, 42);
+            doc.setFontSize(16);
+            doc.text("Sri Sathya Sai District CSR, DMF & P4 Register", 15, 20);
             doc.setFontSize(10);
-            doc.text(`Project Code: ${p.dpr_code || 'DPR-SSS-' + p.id} | Priority: ${p.priority}`, 15, 50);
-            doc.text(`Sector: ${p.sector} | Location: ${p.mandal}`, 15, 56);
-            doc.text(`Indicative Outlay: ${p.budget} | Target Beneficiaries: ${p.beneficiaries}`, 15, 62);
+            doc.text("District Administration, Government of Andhra Pradesh — Statement Date: 27.08.2026", 15, 27);
+            doc.setLineWidth(0.5);
+            doc.line(15, 31, 195, 31);
+
+            doc.setFontSize(13);
+            const titleLines = doc.splitTextToSize(p.title, 180);
+            doc.text(titleLines, 15, 41);
+            doc.setFontSize(10);
+            doc.text(`Work Reference: ${p.dpr_code || 'DPR-SSS-' + p.id} | Fund: ${p.fund_type || 'CSR'} | Status: ${p.status || 'Sanctioned'}`, 15, 53);
+            doc.text(`Donor / Agency: ${p.sponsor || 'District Administration'} | Dept: ${p.department || 'Line Dept'}`, 15, 59);
+            doc.text(`Constituency / Mandal: ${p.constituency || p.mandal} / ${p.mandal} | Sector: ${p.sector}`, 15, 65);
+            doc.text(`Est. Cost: ₹${Number(p.estimated_cost_lakhs || 0).toFixed(2)} L | Exp: ₹${Number(p.expenditure_lakhs || 0).toFixed(2)} L | Bal: ₹${Number(p.balance_lakhs || 0).toFixed(2)} L`, 15, 71);
 
             doc.setFontSize(11);
-            doc.text("Project Components:", 15, 74);
-            doc.setFontSize(9);
-            const compLines = doc.splitTextToSize(p.components || 'Standard equipment specification', 170);
-            doc.text(compLines, 15, 80);
+            doc.text("Work Scope & Physical Status:", 15, 83);
+            doc.setFontSize(9.5);
+            const compLines = doc.splitTextToSize(p.components || 'Standard departmental specification', 175);
+            doc.text(compLines, 15, 89);
 
             doc.setFontSize(11);
-            doc.text("Expected Measurable Outcomes:", 15, 100);
-            doc.setFontSize(9);
-            const outcomeLines = doc.splitTextToSize(p.outcomes || 'Verified community outcomes', 170);
-            doc.text(outcomeLines, 15, 106);
+            doc.text("Financial Summary:", 15, 110);
+            doc.setFontSize(9.5);
+            const outcomeLines = doc.splitTextToSize(p.outcomes || 'Verified under District Collectorate monitoring', 175);
+            doc.text(outcomeLines, 15, 116);
 
             doc.setLineWidth(0.3);
-            doc.line(15, 130, 195, 130);
-            doc.setFontSize(8);
-            doc.text("Sri Sathya Sai District Administration • Single-Window CSR Partnership Desk", 15, 136);
-            doc.text("Contact: collector-sssai@ap.gov.in | Collectorate, Puttaparthi, AP", 15, 141);
+            doc.line(15, 136, 195, 136);
+            doc.setFontSize(8.5);
+            doc.text("Office of the Collector & District Magistrate, Puttaparthi, Sri Sathya Sai District - 515134", 15, 142);
+            doc.text("Single-Window CSR Facilitation Cell | Email: collector-sssai@ap.gov.in | jc-sssai@ap.gov.in | sss.peshi.collector@gmail.com", 15, 147);
 
-            doc.save(`${p.dpr_code || 'CSR-Proposal'}.pdf`);
+            doc.save(`${p.dpr_code || 'CSR-Work'}.pdf`);
         });
 
-        // Initialize on DOM ready
         document.addEventListener('DOMContentLoaded', initProjectBank);
+        document.addEventListener('projects:updated', initProjectBank);
     </script>
+    <script src="js/officers-admin.js?v=20261125"></script>
+    <script type="module" src="js/google-forms-sync.js?v=20261125"></script>
 </body>
 
 </html>

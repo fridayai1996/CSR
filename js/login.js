@@ -22,8 +22,8 @@
         if (passwordInput) passwordInput.required = !isSponsor;
         if (emailInput && !isSponsor) {
             emailInput.placeholder = selectedRole === "Nodal"
-                ? "csr.sssdistrict@gmail.com"
-                : "name@ap.gov.in";
+                ? "sss.peshi.collector@gmail.com"
+                : "collector-sssai@ap.gov.in";
         }
     }
 

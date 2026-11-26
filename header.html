@@ -1,130 +1,137 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<!-- Topbar Start -->
-<div class="topbar py-1 d-block">
+<!-- Official Government Utility Bar Start -->
+<div class="topbar py-1.5 d-block">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-2 flex-nowrap">
-            <!-- Left Side: Official Portal Links & Social Handles -->
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-                <a href="https://srisathyasai.ap.gov.in/" target="_blank" rel="noopener noreferrer" class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50 px-2 py-1 text-decoration-none d-none d-md-inline-flex align-items-center gap-1" style="font-size: 11px;">
-                    <i class="bi bi-bank2"></i> srisathyasai.ap.gov.in
+            <!-- Left Side: Official Government Attribution & Social Links -->
+            <div class="d-flex align-items-center gap-3 text-nowrap">
+                <a href="https://srisathyasai.ap.gov.in/" target="_blank" rel="noopener noreferrer" class="gov-toplink d-inline-flex align-items-center gap-1.5">
+                    <i class="bi bi-bank2"></i>
+                    <span>Govt. of Andhra Pradesh</span>
+                    <span class="d-none d-md-inline opacity-75">· srisathyasai.ap.gov.in</span>
                 </a>
 
-                <!-- Social Media Handles -->
-                <div class="d-inline-flex align-items-center gap-1 header-social-handles">
-                    <a class="btn btn-sm btn-outline-light rounded-circle p-0 d-inline-flex align-items-center justify-content-center"
-                        style="width: 24px; height: 24px;" href="https://www.facebook.com/collectorsrisathyasai/"
-                        target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f" style="font-size: 10px;"></i></a>
-                    <a class="btn btn-sm btn-outline-light rounded-circle p-0 d-inline-flex align-items-center justify-content-center"
-                        style="width: 24px; height: 24px;" href="https://x.com/Collector_SSSD" target="_blank" rel="noopener noreferrer"
-                        title="X (Twitter)"><i class="fab fa-twitter" style="font-size: 10px;"></i></a>
-                    <a class="btn btn-sm btn-outline-light rounded-circle p-0 d-inline-flex align-items-center justify-content-center"
-                        style="width: 24px; height: 24px;" href="https://www.instagram.com/collectorsrisathyasai/"
-                        target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram" style="font-size: 10px;"></i></a>
+                <span class="d-none d-md-inline opacity-25">|</span>
+
+                <!-- Social Media Handles (Bootstrap Icons) -->
+                <div class="d-none d-sm-inline-flex align-items-center gap-2 header-social-handles">
+                    <a class="gov-toplink px-1" href="https://www.facebook.com/collectorsrisathyasai/"
+                        target="_blank" rel="noopener noreferrer" title="Official Facebook"><i class="bi bi-facebook"></i><span class="visually-hidden">Facebook</span></a>
+                    <a class="gov-toplink px-1" href="https://x.com/Collector_SSSD" target="_blank" rel="noopener noreferrer"
+                        title="Official X (Twitter)"><i class="bi bi-twitter-x"></i><span class="visually-hidden">X (Twitter)</span></a>
+                    <a class="gov-toplink px-1" href="https://www.instagram.com/collectorsrisathyasai/"
+                        target="_blank" rel="noopener noreferrer" title="Official Instagram"><i class="bi bi-instagram"></i><span class="visually-hidden">Instagram</span></a>
                 </div>
 
                 <!-- Language Selection -->
-                <div class="d-none d-sm-inline-flex align-items-center gap-1 header-lang-switcher ms-1">
-                    <button id="lang-btn-en" class="btn btn-sm btn-primary py-0 px-2 fw-bold" style="font-size: 11px;"
+                <div class="d-inline-flex align-items-center gap-1 header-lang-switcher ms-1">
+                    <button id="lang-btn-en" type="button" class="btn btn-sm btn-primary py-0 px-2 fw-bold" style="font-size: 11px; min-height: 22px;"
                         onclick="i18nEngine.setLanguage('en')">EN</button>
-                    <button id="lang-btn-te" class="btn btn-sm btn-outline-primary py-0 px-2 fw-bold text-white" style="font-size: 11px;"
+                    <button id="lang-btn-te" type="button" class="btn btn-sm btn-outline-light py-0 px-2 fw-bold" style="font-size: 11px; min-height: 22px;"
                         onclick="i18nEngine.setLanguage('te')">తెలుగు</button>
                 </div>
             </div>
 
-            <!-- Right Side: Contact Helpline + Partner With Us (No Login) -->
-            <div class="d-inline-flex align-items-center gap-2 text-nowrap ms-auto">
-                <a href="contact-us.html" class="text-light small text-decoration-none d-none d-sm-inline-flex align-items-center gap-1 me-1" style="font-size: 11.5px;">
-                    <i class="bi bi-headset text-info"></i> District CSR Cell: collector-sssai@ap.gov.in
+            <!-- Right Side: Collectorate CSR Cell Emails, Admin Workspace & Direct EoI Action -->
+            <div class="d-inline-flex align-items-center gap-2.5 text-nowrap ms-auto">
+                <a href="mailto:collector-sssai@ap.gov.in,jc-sssai@ap.gov.in,sss.peshi.collector@gmail.com" class="gov-toplink d-none d-xl-inline-flex align-items-center gap-1.5">
+                    <i class="bi bi-envelope"></i>
+                    <span>collector-sssai@ap.gov.in · jc-sssai@ap.gov.in · sss.peshi.collector@gmail.com</span>
                 </a>
-                <a href="index.html#partner-form" class="btn btn-sm btn-info text-white py-1 px-3 rounded-pill fw-bold header-partner-btn btn-shine" style="font-size: 11.5px;"
-                    data-i18n="btn_submit_eoi"><i class="bi bi-heart-fill me-1"></i> Become a CSR Partner</a>
+                <button type="button" id="header-admin-login-btn" class="btn btn-sm btn-outline-light py-0.5 px-2.5 fw-bold" style="font-size: 11.5px; min-height: 25px;"
+                    onclick="window.openAdminWorkspaceModal && window.openAdminWorkspaceModal()">
+                    <i class="bi bi-shield-lock me-1"></i><span id="header-admin-btn-label">Admin Login</span>
+                </button>
+                <a href="index.html#partner-form" class="btn btn-sm btn-info text-white py-0.5 px-2.5 fw-bold header-partner-btn" style="font-size: 11.5px; min-height: 25px;"
+                    data-i18n="btn_submit_eoi">Submit EoI</a>
             </div>
         </div>
     </div>
 </div>
-<!-- Topbar End -->
+<!-- Official Government Utility Bar End -->
 
-<!-- Header / Brand Section Start -->
-<div class="header-brand-container py-2">
+<!-- Header / Brand & Dignitaries Section Start -->
+<div class="header-brand-container">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between flex-wrap flex-lg-nowrap gap-3">
             <!-- Brand title section visible on Desktop (>= 992px) -->
             <div class="d-none d-lg-flex align-items-center header-brand-left flex-shrink-0">
                 <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
-                    <img src="img/csr_logo.png" alt="Sri Sathya Sai District Logo" class="csr_logo">
+                    <img src="img/csr_logo.png" alt="Sri Sathya Sai District Official Emblem" class="csr_logo">
                     <div class="header-brand-text">
+                        <span class="header-portal-kicker">District Collectorate · Puttaparthi</span>
                         <span class="mb-0 fw-bold header-portal-title" data-i18n="portal_title">Sri Sathya Sai CSR Connect</span>
-                        <span class="mb-0 d-block header-portal-sub">District Administration • Partnering for Inclusive Growth, Transforming Lives</span>
+                        <span class="mb-0 d-block header-portal-sub">Single-Window CSR &amp; Philanthropic Investment Facilitation Portal</span>
                     </div>
                 </a>
             </div>
 
-            <!-- Officer Badges in mid header -->
+            <!-- Official Dignitaries in mid header -->
             <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-2 flex-wrap flex-sm-nowrap header-officer-badges ms-auto">
                 <!-- CM Profile -->
                 <div class="officer-badge">
-                    <img src="img/cm.jpg" alt="Hon’ble Chief Minister" class="officer-img">
+                    <img src="img/cm.jpg" alt="Sri Nara Chandrababu Naidu, Hon’ble Chief Minister" class="officer-img">
                     <div>
-                        <span class="d-block badge-name">Sri Nara Chandrababu Naidu</span>
-                        <small class="text-primary badge-title">Hon’ble Chief Minister, AP</small>
+                        <span class="d-block badge-name">Sri N. Chandrababu Naidu</span>
+                        <small class="badge-title">Hon’ble Chief Minister, AP</small>
                     </div>
                 </div>
 
                 <!-- Collector Profile -->
                 <div class="officer-badge">
-                    <img src="img/collector.jpg" alt="Sri A. Shyam Prasad, I.A.S" class="officer-img">
+                    <img src="img/collector.jpg?v=20261125" alt="Sri A. Shyam Prasad, I.A.S, District Collector" class="officer-img" data-officer-photo="collector">
                     <div>
-                        <span class="d-block badge-name" data-i18n="collector_name">Sri A. Shyam Prasad, I.A.S</span>
-                        <small class="text-success badge-title" data-i18n="collector_designation">Collector & District Magistrate, AP</small>
+                        <span class="d-block badge-name" data-i18n="collector_name" data-officer-short-name="collector">Sri A. Shyam Prasad, I.A.S</span>
+                        <small class="badge-title" data-i18n="collector_designation" data-officer-short-designation="collector">Collector &amp; District Magistrate</small>
                     </div>
                 </div>
 
                 <!-- Joint Collector Profile -->
                 <div class="officer-badge">
-                    <img src="img/joint-collector.jpg" alt="Sri Mantri Mourya Bharadwaj, I.A.S" class="officer-img">
+                    <img src="img/joint-collector.jpg?v=20261125" alt="Sri Mantri Mourya Bharadwaj, I.A.S, Joint Collector" class="officer-img" data-officer-photo="joint_collector">
                     <div>
-                        <span class="d-block badge-name">Sri Mantri Mourya Bharadwaj, I.A.S</span>
-                        <small class="text-info badge-title">Joint Collector & Addl. DM</small>
+                        <span class="d-block badge-name" data-officer-short-name="joint_collector">Sri M. Mourya Bharadwaj, I.A.S</span>
+                        <small class="badge-title" data-officer-short-designation="joint_collector">Joint Collector &amp; Addl. District Magistrate</small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<!-- Header / Brand Section End -->
+<!-- Header / Brand & Dignitaries Section End -->
 
-<!-- Navbar Start -->
+<!-- Primary Institutional Navbar Start -->
 <div class="container-fluid position-relative p-0 site-nav-bar">
     <div class="container">
-        <nav class="navbar navbar-expand-lg navbar-dark bottom-header-navbar px-0 py-1 py-lg-0">
+        <nav class="navbar navbar-expand-lg navbar-dark bottom-header-navbar px-0" aria-label="Main Portal Navigation">
             <!-- Brand Section for mobile/tablet (< 992px) -->
-            <a href="index.html" class="navbar-brand p-0 d-lg-none d-flex align-items-center gap-2 text-decoration-none py-1 me-auto" style="max-width: calc(100% - 50px);">
+            <a href="index.html" class="navbar-brand p-0 d-lg-none d-flex align-items-center gap-2 text-decoration-none py-1.5 me-auto" style="max-width: calc(100% - 50px);">
                 <img src="img/csr_logo.png" alt="Sri Sathya Sai District Logo" style="height: 32px; width: 32px; object-fit: contain;">
                 <div class="text-truncate">
-                    <span class="d-block fw-bold text-white text-truncate" style="font-size: 13px; letter-spacing: -0.2px;">Sri Sathya Sai CSR Connect</span>
-                    <small class="text-info d-block text-truncate" style="font-size: 9px; opacity: 0.9;">District Administration • CSR Partnership Portal</small>
+                    <span class="d-block fw-bold text-white text-truncate" style="font-size: 13.5px;">Sri Sathya Sai CSR Connect</span>
+                    <small class="text-light d-block text-truncate" style="font-size: 10px; opacity: 0.85;">District Collectorate · Puttaparthi</small>
                 </div>
             </a>
 
-            <button class="navbar-toggler py-1 px-2 ms-auto" type="button" data-bs-toggle="collapse"
+            <button class="navbar-toggler py-1 px-2 ms-auto border-0 text-white" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
-                <span class="fa fa-bars"></span>
+                <i class="bi bi-list fs-4"></i>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav mx-auto py-2 py-lg-0 gap-1 gap-lg-2" id="main-nav-links">
+                <div class="navbar-nav py-1 py-lg-0" id="main-nav-links">
                     <a href="index.html" class="nav-item nav-link" data-i18n="nav_home">Home</a>
                     <a href="projects.html" class="nav-item nav-link" data-i18n="nav_projects">CSR Project Bank</a>
                     <a href="index.html#priority-sectors" class="nav-item nav-link" data-i18n="nav_sectors">Priority Sectors</a>
-                    <a href="index.html#engagement-model" class="nav-item nav-link">How to Partner</a>
-                    <a href="index.html#gap-atlas" class="nav-item nav-link">Development Gap Atlas</a>
-                    <a href="index.html#impact-dashboard" class="nav-item nav-link">Impact Dashboard</a>
-                    <a href="about-district.html" class="nav-item nav-link" data-i18n="nav_about">About District</a>
-                    <a href="contact-us.html" class="nav-item nav-link">Partnership Desk</a>
-                    <a href="sitemap.html" class="nav-item nav-link">Site Map</a>
+                    <a href="index.html#success-stories" class="nav-item nav-link">Success Stories</a>
+                    <a href="index.html#portal-proposal" class="nav-item nav-link">CSR Portal Proposal</a>
+                    <a href="index.html#messages" class="nav-item nav-link">Leadership</a>
+                    <a href="index.html#gap-atlas" class="nav-item nav-link">Mandal Gap Atlas</a>
+                    <a href="about-district.html" class="nav-item nav-link" data-i18n="nav_about">District Profile</a>
+                    <a href="contact-us.html" class="nav-item nav-link">Helpdesk &amp; Officers</a>
                 </div>
             </div>
         </nav>
     </div>
 </div>
-<!-- Navbar End -->
+<!-- Primary Institutional Navbar End -->

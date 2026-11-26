@@ -14,22 +14,21 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Vendor CSS via CDN -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bespoke Tokens & Stylesheets -->
-    <link href="css/tokens.css" rel="stylesheet">
-    <link href="css/base.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
-    <link href="css/premium.css" rel="stylesheet">
-    <link href="css/ui21.css?v=20260901d" rel="stylesheet">
+    <link href="css/tokens.css?v=20261126" rel="stylesheet">
+    <link href="css/base.css?v=20261126" rel="stylesheet">
+    <link href="style.css?v=20261126" rel="stylesheet">
+    <link href="css/premium.css?v=20261126" rel="stylesheet">
+    <link href="css/ui21.css?v=20261126" rel="stylesheet">
+    <link href="css/mossline.css?v=20261126" rel="stylesheet">
 </head>
 
 <body>
@@ -41,15 +40,20 @@
     <!-- Header Component End -->
 
     <!-- Hero Header -->
-    <header id="main-content" class="hero-banner text-center" role="banner">
+    <header id="main-content" class="hero-banner" role="banner">
         <div class="container">
-            <h1 class="display-4 mx-auto fw-bold" data-i18n="nav_about">About Sri Sathya Sai District</h1>
-            <p class="hero-lede mx-auto">Official administrative profile, demographics, geography, and industrial development landscape.</p>
-            <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap">
-                <a href="#demographics" class="btn btn-primary rounded-pill px-4 py-2 fw-bold btn-shine text-nowrap">
+            <div class="hero-kicker-line">
+                <span>District Gazetteer</span>
+                <span aria-hidden="true">·</span>
+                <span>Sri Sathya Sai District Collectorate, Puttaparthi</span>
+            </div>
+            <h1 class="display-4 fw-bold" data-i18n="nav_about">About Sri Sathya Sai District</h1>
+            <p class="hero-lede">Official administrative profile, demographics, geography, and industrial development landscape.</p>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <a href="#demographics" class="btn btn-info text-white px-4 py-2 fw-bold text-nowrap">
                     Key Demographics
                 </a>
-                <a href="#mandals" class="btn btn-outline-light rounded-pill px-4 py-2 fw-bold text-nowrap">
+                <a href="#mandals" class="btn btn-outline-light px-4 py-2 fw-bold text-nowrap">
                     Directory of 32 Mandals
                 </a>
             </div>
@@ -61,38 +65,39 @@
         <!-- Demographics Section -->
         <section id="demographics" class="mb-5" aria-labelledby="heading-overview">
             <div class="mb-4">
+                <span class="section-kicker">Administrative Profile</span>
                 <h2 id="heading-overview" class="h3 fw-bold text-dark mb-2">District Overview &amp; Administration</h2>
-                <p class="lead text-muted">Formed on 4 April 2022 from the Rayalaseema region, centered around Puttaparthi and Penukonda.</p>
+                <p class="lead text-muted">Formed on 4 April 2022 in the southern Rayalaseema region, headquartered at Puttaparthi.</p>
             </div>
 
             <p class="mb-4 text-dark" style="max-width: 75ch; line-height: 1.7;">
-                Sri Sathya Sai district is located in the southern Rayalaseema region of Andhra Pradesh, India. Named after Bhagawan Sri Sathya Sai Baba, the district is celebrated for pioneering institutions that brought specialized free healthcare, advanced drinking water networks, and higher education universities to rural Rayalaseema. The administrative headquarters is at Puttaparthi.
+                Sri Sathya Sai district is located in the southern Rayalaseema region of Andhra Pradesh, India. Named after Bhagawan Sri Sathya Sai Baba, the district is renowned for public welfare institutions that brought specialty healthcare, rural drinking water grids, and higher education universities to Rayalaseema.
             </p>
 
             <!-- 4 Statutory Key Metrics -->
             <div class="row g-4 my-2">
                 <div class="col-lg-3 col-6">
-                    <div class="partner-card text-center p-4 h-100">
-                        <span class="d-block display-5 fw-bold text-primary num mb-1">5</span>
+                    <div class="hero-metric-item p-4 border rounded-3 bg-white h-100">
+                        <span class="d-block hero-metric-value mb-1">5</span>
                         <span class="text-muted small fw-semibold">Revenue Divisions</span>
                     </div>
                 </div>
                 <div class="col-lg-3 col-6">
-                    <div class="partner-card text-center p-4 h-100">
-                        <span class="d-block display-5 fw-bold text-success num mb-1">32</span>
+                    <div class="hero-metric-item p-4 border rounded-3 bg-white h-100">
+                        <span class="d-block hero-metric-value mb-1">32</span>
                         <span class="text-muted small fw-semibold">Administrative Mandals</span>
                     </div>
                 </div>
                 <div class="col-lg-3 col-6">
-                    <div class="partner-card text-center p-4 h-100">
-                        <span class="d-block display-5 fw-bold text-warning num mb-1">467</span>
-                        <span class="text-muted small fw-semibold">Gram Panchayats</span>
+                    <div class="hero-metric-item p-4 border rounded-3 bg-white h-100">
+                        <span class="d-block hero-metric-value mb-1">92 Works</span>
+                        <span class="text-muted small fw-semibold">Sanctioned Works (CSR, DMF &amp; P4)</span>
                     </div>
                 </div>
                 <div class="col-lg-3 col-6">
-                    <div class="partner-card text-center p-4 h-100">
-                        <span class="d-block display-5 fw-bold text-info num mb-1">18.4L</span>
-                        <span class="text-muted small fw-semibold">District Population</span>
+                    <div class="hero-metric-item p-4 border rounded-3 bg-white h-100">
+                        <span class="d-block hero-metric-value mb-1">₹3,821.27 L</span>
+                        <span class="text-muted small fw-semibold">Total Sanctioned Outlay (27.08.2026)</span>
                     </div>
                 </div>
             </div>
@@ -101,15 +106,16 @@
         <!-- District Map Section -->
         <section class="mb-5" aria-labelledby="heading-map">
             <div class="mb-3">
-                <h2 id="heading-map" class="h3 fw-bold text-dark mb-2">Constituency &amp; Revenue Map</h2>
-                <p class="text-muted">Verified geographical boundary map issued by the District Collectorate, Puttaparthi.</p>
+                <span class="section-kicker">Cartographic Reference</span>
+                <h2 id="heading-map" class="h3 fw-bold text-dark mb-1">Constituency &amp; Revenue Map</h2>
+                <p class="text-muted mb-0">Verified geographical boundary map issued by the District Collectorate, Puttaparthi.</p>
             </div>
             <figure class="partner-card p-3 mb-4 text-center">
                 <a href="img/district-map.jpg" target="_blank" rel="noopener noreferrer" title="View Full High-Resolution Map">
                     <img src="img/district-map.jpg" alt="Government of Andhra Pradesh official constituency-wise map of Sri Sathya Sai District" class="img-fluid rounded border w-100" style="max-height: 600px; object-fit: contain;">
                 </a>
                 <figcaption class="text-muted small mt-2">
-                    Official Sri Sathya Sai District boundary and assembly constituency map. Click image to expand high resolution.
+                    Official Sri Sathya Sai District boundary and assembly constituency map. Select image to open full resolution.
                 </figcaption>
             </figure>
         </section>
@@ -117,7 +123,8 @@
         <!-- Geography & Climate Section -->
         <section class="mb-5" aria-labelledby="heading-geography">
             <div class="mb-3">
-                <h2 id="heading-geography" class="h3 fw-bold text-dark mb-2">Geography, Rivers &amp; Mineral Reserves</h2>
+                <span class="section-kicker">Hydrology &amp; Geology</span>
+                <h2 id="heading-geography" class="h3 fw-bold text-dark mb-2">Geography, River Basins &amp; Mineral Reserves</h2>
             </div>
             <div class="partner-card p-4">
                 <p class="mb-3 text-dark" style="max-width: 75ch; line-height: 1.7;">
@@ -126,32 +133,32 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Pennar River Basin
+                            Pennar River Basin
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Chitravathi River Basin
+                            Chitravathi River Basin
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Jayamangala River Basin
+                            Jayamangala River Basin
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Papagni River Basin
+                            Papagni River Basin
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Maddileru River Basin
+                            Maddileru River Basin
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6">
                         <div class="p-3 bg-light rounded border text-dark fw-semibold">
-                            <span class="text-primary me-2">•</span>Red &amp; Black Soil Belts
+                            Red &amp; Black Soil Dryland Belt
                         </div>
                     </div>
                 </div>
@@ -162,39 +169,31 @@
         <!-- Industrial & CSR Economy Section -->
         <section class="mb-5" aria-labelledby="heading-economy">
             <div class="mb-3">
-                <h2 id="heading-economy" class="h3 fw-bold text-dark mb-2">Industrial Corridors &amp; Manufacturing Anchors</h2>
-                <p class="text-muted">Strategically positioned along the Bengaluru-Hyderabad NH-44 Industrial Corridor.</p>
+                <span class="section-kicker">Economic Landscape</span>
+                <h2 id="heading-economy" class="h3 fw-bold text-dark mb-1">Industrial Corridors &amp; Manufacturing Anchors</h2>
+                <p class="text-muted mb-0">Strategically positioned along the Bengaluru–Hyderabad NH-44 Industrial Corridor.</p>
             </div>
 
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="partner-card p-4 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-primary text-white">Automotive Hub</span>
-                            <span class="small text-muted">Penukonda</span>
-                        </div>
-                        <h3 class="h5 fw-bold text-dark">Penukonda Automobile Manufacturing Complex</h3>
-                        <p class="text-muted small mb-0">State-of-the-art 536-acre mega manufacturing facility at Yerramanchi village with 3.5 Lakh annual vehicle production capacity, supporting over 40 tier-1 supplier ancillaries.</p>
+                        <span class="section-kicker mb-1">Automotive Hub · Penukonda</span>
+                        <h3 class="h5 fw-bold text-dark mb-2">Penukonda Automobile Manufacturing Complex</h3>
+                        <p class="text-muted small mb-0">Major automotive manufacturing facility at Yerramanchi village, Penukonda, anchoring tier-1 ancillary units and regional CSR initiatives.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="partner-card p-4 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-success text-white">Specialty Chemicals</span>
-                            <span class="small text-muted">Hindupur</span>
-                        </div>
-                        <h3 class="h5 fw-bold text-dark">Hindupur Industrial &amp; Coatings Park</h3>
-                        <p class="text-muted small mb-0">Large-scale automated paints and industrial coatings manufacturing complex generating direct local employment and industrial skilling.</p>
+                        <span class="section-kicker mb-1">Industrial Park · Hindupur</span>
+                        <h3 class="h5 fw-bold text-dark mb-2">Hindupur Industrial &amp; Coatings Park</h3>
+                        <p class="text-muted small mb-0">Automated industrial manufacturing and engineering complex generating local technical employment and vocational skilling opportunities.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="partner-card p-4 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="badge bg-info text-white">Textile &amp; Apparel</span>
-                            <span class="small text-muted">Gollapuram</span>
-                        </div>
-                        <h3 class="h5 fw-bold text-dark">Gollapuram Apparel &amp; Textile Cluster</h3>
-                        <p class="text-muted small mb-0">Premier textile manufacturing cluster employing over 5,000 rural women weavers and operators across Hindupur and Somandepalli mandals.</p>
+                        <span class="section-kicker mb-1">Textile &amp; Handloom · Dharmavaram &amp; Gollapuram</span>
+                        <h3 class="h5 fw-bold text-dark mb-2">Silk Handloom &amp; Apparel Clusters</h3>
+                        <p class="text-muted small mb-0">Renowned Dharmavaram silk weaving cluster and Gollapuram apparel park supporting rural weavers and women SHG artisans.</p>
                     </div>
                 </div>
             </div>
@@ -272,13 +271,11 @@
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/csr-client.js"></script>
-    <script src="main.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="js/partner-scroller.js?v=20260902d"></script>
-    <script src="js/premium-motion.js?v=20260902d"></script>
+    <script src="js/i18n.js?v=20261126"></script>
+    <script src="js/csr-client.js?v=20261126"></script>
+    <script src="main.js?v=20261126"></script>
+    <script src="js/premium-motion.js?v=20261126"></script>
+    <script src="js/officers-admin.js?v=20261126"></script>
 </body>
 
 </html>

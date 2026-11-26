@@ -14,22 +14,21 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Vendor CSS via CDN -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bespoke Tokens & Stylesheets -->
-    <link href="css/tokens.css" rel="stylesheet">
-    <link href="css/base.css" rel="stylesheet">
-    <link href="style.css" rel="stylesheet">
-    <link href="css/premium.css" rel="stylesheet">
-    <link href="css/ui21.css?v=20260901d" rel="stylesheet">
+    <link href="css/tokens.css?v=20261126" rel="stylesheet">
+    <link href="css/base.css?v=20261126" rel="stylesheet">
+    <link href="style.css?v=20261126" rel="stylesheet">
+    <link href="css/premium.css?v=20261126" rel="stylesheet">
+    <link href="css/ui21.css?v=20261126" rel="stylesheet">
+    <link href="css/mossline.css?v=20261126" rel="stylesheet">
 </head>
 
 <body>
@@ -41,11 +40,16 @@
     <!-- Header Component End -->
 
     <!-- Page Header Start -->
-    <header id="main-content" class="hero-banner text-center" role="banner">
+    <header id="main-content" class="hero-banner" role="banner">
         <div class="container">
-            <h1 class="display-4 fw-bold mx-auto">Contact Us &amp; Support</h1>
-            <p class="hero-lede mx-auto">
-                Direct single-window contact for CSR inquiries, partnership facilitation, and nodal officers.
+            <div class="hero-kicker-line">
+                <span>Collectorate CSR Facilitation Cell</span>
+                <span aria-hidden="true">·</span>
+                <span>Puttaparthi, Sri Sathya Sai District</span>
+            </div>
+            <h1 class="display-4 fw-bold">Helpdesk &amp; Nodal Officers</h1>
+            <p class="hero-lede mb-0">
+                Direct single-window contact for CSR inquiries, technical DPR requests, field visits, and MoU coordination.
             </p>
         </div>
     </header>
@@ -57,48 +61,46 @@
             <!-- Left: Interactive Contact Form -->
             <div class="col-lg-7">
                 <section class="partner-card" aria-labelledby="form-heading">
-                    <div class="d-flex align-items-center gap-3 mb-4">
-                        <span class="text-primary fs-3" aria-hidden="true"><i class="bi bi-envelope-paper-fill"></i></span>
-                        <div>
-                            <h2 id="form-heading" class="h4 fw-bold text-dark mb-1">Send a Message to CSR Cell</h2>
-                            <p class="text-muted small mb-0">Inquiries regarding CSR proposals, tax exemptions (80G), or project partnerships.</p>
-                        </div>
+                    <div class="mb-4 pb-2 border-bottom">
+                        <span class="section-kicker mb-1">Online Inquiry Docket</span>
+                        <h2 id="form-heading" class="h4 fw-bold text-dark mb-1">Send a Query to the District CSR Cell</h2>
+                        <p class="text-muted small mb-0">Inquiries regarding departmental DPRs, site visits, or project adoption procedures.</p>
                     </div>
 
                     <form id="public-contact-form" novalidate>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold" for="contact-name">Your Full Name *</label>
-                                <input type="text" id="contact-name" name="name" class="form-control" placeholder="e.g. Ramesh Kumar" required maxlength="120">
+                                <label class="form-label small fw-semibold" for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" name="name" class="form-control" placeholder="Full Name &amp; Designation" required maxlength="120">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold" for="contact-email">Email Address *</label>
-                                <input type="email" id="contact-email" name="email" class="form-control" placeholder="name@domain.com" required maxlength="120">
+                                <label class="form-label small fw-semibold" for="contact-email">Official Email Address *</label>
+                                <input type="email" id="contact-email" name="email" class="form-control" placeholder="name@organisation.org" required maxlength="120">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold" for="contact-phone">Phone Number</label>
+                                <label class="form-label small fw-semibold" for="contact-phone">Telephone / Mobile Number</label>
                                 <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="+91 98765 43210" maxlength="40">
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold" for="contact-subject">Inquiry Category *</label>
+                                <label class="form-label small fw-semibold" for="contact-subject">Subject Category *</label>
                                 <select id="contact-subject" name="subject" class="form-select" required>
-                                    <option value="CSR Project Proposal Query">CSR Project Proposal Query</option>
+                                    <option value="CSR Project Proposal Query">CSR Project Proposal &amp; DPR Query</option>
                                     <option value="Expression of Interest (EoI) Follow-up">Expression of Interest (EoI) Follow-up</option>
-                                    <option value="Section 80G / 35AC Tax Certificate">Section 80G / 35AC Tax Certificate</option>
-                                    <option value="Mandal / Village Site Visit Request">Mandal / Village Site Visit Request</option>
-                                    <option value="General Information / Other">General Information / Other</option>
+                                    <option value="Mandal / Village Site Visit Request">Mandal / Facility Site Visit Request</option>
+                                    <option value="Administrative Sanction / MoU Query">Administrative Sanction &amp; MoU Query</option>
+                                    <option value="General Information / Other">General Information</option>
                                 </select>
                             </div>
                             <div class="col-12">
-                                <label class="form-label small fw-semibold" for="contact-message">Your Message / Query *</label>
-                                <textarea id="contact-message" name="message" class="form-control" rows="4" placeholder="Please provide details of your organization, proposal or question..." required></textarea>
+                                <label class="form-label small fw-semibold" for="contact-message">Detailed Message / Inquiry *</label>
+                                <textarea id="contact-message" name="message" class="form-control" rows="4" placeholder="Please mention your organisation name, preferred sector or mandal, and specific query..." required></textarea>
                             </div>
 
                             <div class="col-12">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="contact-dpdp-check" name="consent" required>
                                     <label class="form-check-label small text-muted" for="contact-dpdp-check">
-                                        I consent under the <strong>Digital Personal Data Protection Act, 2023</strong> to the Sri Sathya Sai District CSR Cell processing this information to respond to my query. *
+                                        I consent under the <strong>Digital Personal Data Protection Act, 2023</strong> to the Sri Sathya Sai District CSR Cell processing this information to respond to my official inquiry. *
                                     </label>
                                 </div>
 
@@ -110,8 +112,8 @@
                             </div>
 
                             <div class="col-12">
-                                <button type="submit" class="btn btn-primary py-3 px-5 rounded-pill w-100 fw-bold btn-shine text-nowrap">
-                                    Submit Inquiry
+                                <button type="submit" class="btn btn-primary py-2.5 px-4 w-100 fw-bold text-nowrap">
+                                    Submit Inquiry to District CSR Helpdesk
                                 </button>
                                 <p id="contact-form-status" class="small mt-3 mb-0 eoi-form-status" role="status" aria-live="polite"></p>
                             </div>
@@ -125,29 +127,35 @@
                 <div class="d-flex flex-column gap-4 h-100">
                     <!-- Postal Address Card -->
                     <section class="partner-card" aria-labelledby="heading-collectorate">
-                        <span class="text-success fs-3 mb-2 d-block" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
-                        <h2 id="heading-collectorate" class="h4 fw-bold text-dark mb-2">District Collectorate</h2>
+                        <span class="section-kicker mb-1">Headquarters Address</span>
+                        <h2 id="heading-collectorate" class="h5 fw-bold text-dark mb-2">Office of the District Collector</h2>
                         <p class="text-muted small mb-3">Administrative headquarters of Sri Sathya Sai District:</p>
                         <div class="p-3 bg-light rounded-3 border">
                             <h3 class="h6 fw-bold text-dark mb-1">Collectorate Complex</h3>
                             <p class="mb-1 text-muted small">Main Administrative Block,</p>
-                            <p class="fw-bold text-dark mb-0 small">Puttaparthi, Sri Sathya Sai District - 515134, Andhra Pradesh</p>
+                            <p class="fw-bold text-dark mb-0 small">Puttaparthi, Sri Sathya Sai District – 515134, Andhra Pradesh</p>
                         </div>
                     </section>
 
                     <!-- Web Information Manager Card -->
                     <section class="partner-card" aria-labelledby="heading-wim">
-                        <span class="text-primary fs-3 mb-2 d-block" aria-hidden="true"><i class="bi bi-person-workspace"></i></span>
-                        <h2 id="heading-wim" class="h4 fw-bold text-dark mb-2">Web Information Manager</h2>
-                        <p class="text-muted small mb-3">For technical or content queries regarding the portal:</p>
+                        <span class="section-kicker mb-1">Portal Administration</span>
+                        <h2 id="heading-wim" class="h5 fw-bold text-dark mb-2">Web Information Manager</h2>
+                        <p class="text-muted small mb-3">For technical or portal documentation inquiries:</p>
                         <div class="p-3 bg-light rounded-3 border mb-2">
-                            <span class="text-uppercase text-muted fw-bold d-block small" style="font-size: 11px;">Official Email</span>
-                            <a href="mailto:apapr@nic.in" class="fw-bold text-primary text-decoration-none">
-                                apapr@nic.in
+                            <span class="text-uppercase text-muted fw-bold d-block small" style="font-size: 11px;">Official Collectorate Emails</span>
+                            <a href="mailto:collector-sssai@ap.gov.in" class="fw-bold text-primary text-decoration-none d-block" data-officer-email="collector">
+                                collector-sssai@ap.gov.in
+                            </a>
+                            <a href="mailto:jc-sssai@ap.gov.in" class="fw-bold text-primary text-decoration-none d-block mt-1" data-officer-email="joint_collector">
+                                jc-sssai@ap.gov.in
+                            </a>
+                            <a href="mailto:sss.peshi.collector@gmail.com" class="fw-bold text-primary text-decoration-none d-block mt-1">
+                                sss.peshi.collector@gmail.com
                             </a>
                         </div>
                         <p class="small text-muted mb-0" style="font-size: 12px;">
-                            National Informatics Centre (NIC) • AP State Center
+                            District Collectorate IT &amp; e-Governance Wing, Puttaparthi
                         </p>
                     </section>
                 </div>
@@ -156,33 +164,51 @@
 
         <!-- CSR Facilitation Cell Officers -->
         <section class="partner-card p-4" aria-labelledby="heading-officers">
-            <h2 id="heading-officers" class="h4 fw-bold text-dark mb-4 border-bottom pb-3">
-                CSR Facilitation Cell Officers
-            </h2>
+            <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                <div>
+                    <span class="section-kicker mb-1">Key Officials</span>
+                    <h2 id="heading-officers" class="h5 fw-bold text-dark mb-0">
+                        District CSR Coordination Committee Leadership
+                    </h2>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="window.openAdminWorkspaceModal && window.openAdminWorkspaceModal()">
+                    <i class="bi bi-person-gear me-1"></i> Officer Transfer / Admin Edit
+                </button>
+            </div>
             <div class="row g-4">
                 <div class="col-md-6">
-                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border">
-                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-5"
-                            style="width: 52px; height: 52px; flex-shrink: 0;" aria-hidden="true">DC</div>
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border h-100">
+                        <img src="img/collector.jpg?v=20261125" alt="Sri A. Shyam Prasad, I.A.S" data-officer-photo="collector" style="width: 68px; height: 74px; object-fit: cover; object-position: top center; border-radius: 4px; border: 1px solid #d6d1c7; background: #ffffff; flex-shrink: 0;">
                         <div>
-                            <h3 class="h6 fw-bold text-dark mb-1">Sri A. Shyam Prasad, I.A.S</h3>
-                            <small class="text-muted d-block">District Collector &amp; District Magistrate</small>
-                            <a href="mailto:collector-sssai@ap.gov.in" class="text-primary fw-semibold small text-decoration-none">
-                                collector-sssai@ap.gov.in
-                            </a>
+                            <h3 class="h6 fw-bold text-dark mb-0.5" data-officer-name="collector">Sri A. Shyam Prasad, I.A.S</h3>
+                            <small class="text-muted d-block mb-1" data-officer-designation="collector">Collector &amp; District Magistrate · Chairman, District CSR Cell</small>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <a href="mailto:collector-sssai@ap.gov.in" class="text-primary fw-semibold small text-decoration-none" data-officer-email="collector">
+                                    collector-sssai@ap.gov.in
+                                </a>
+                                <span class="text-muted small">·</span>
+                                <a href="mailto:sss.peshi.collector@gmail.com" class="text-primary fw-semibold small text-decoration-none" data-officer-secondary-email="collector">
+                                    sss.peshi.collector@gmail.com
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border">
-                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold fs-5"
-                            style="width: 52px; height: 52px; flex-shrink: 0;" aria-hidden="true">JC</div>
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border h-100">
+                        <img src="img/joint-collector.jpg?v=20261125" alt="Sri Mantri Mourya Bharadwaj, I.A.S" data-officer-photo="joint_collector" style="width: 68px; height: 74px; object-fit: cover; object-position: top center; border-radius: 4px; border: 1px solid #d6d1c7; background: #ffffff; flex-shrink: 0;">
                         <div>
-                            <h3 class="h6 fw-bold text-dark mb-1">Sri Mantri Mourya Bharadwaj, I.A.S</h3>
-                            <small class="text-muted d-block">Joint Collector &amp; CSR Nodal Officer</small>
-                            <a href="mailto:csr.sssdistrict@gmail.com" class="text-success fw-semibold small text-decoration-none">
-                                csr.sssdistrict@gmail.com
-                            </a>
+                            <h3 class="h6 fw-bold text-dark mb-0.5" data-officer-name="joint_collector">Sri Mantri Mourya Bharadwaj, I.A.S</h3>
+                            <small class="text-muted d-block mb-1" data-officer-designation="joint_collector">Joint Collector &amp; Additional District Magistrate</small>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <a href="mailto:jc-sssai@ap.gov.in" class="text-primary fw-semibold small text-decoration-none" data-officer-email="joint_collector">
+                                    jc-sssai@ap.gov.in
+                                </a>
+                                <span class="text-muted small">·</span>
+                                <a href="mailto:sss.peshi.collector@gmail.com" class="text-primary fw-semibold small text-decoration-none" data-officer-secondary-email="joint_collector">
+                                    sss.peshi.collector@gmail.com
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -203,14 +229,13 @@
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/csr-client.js"></script>
-    <script src="js/csr-api.js"></script>
-    <script src="js/contact-form.js"></script>
-    <script src="main.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="js/premium-motion.js?v=20260901d"></script>
+    <script src="js/i18n.js?v=20261126"></script>
+    <script src="js/csr-client.js?v=20261126"></script>
+    <script src="js/csr-api.js?v=20261126"></script>
+    <script src="js/contact-form.js?v=20261126"></script>
+    <script src="main.js?v=20261126"></script>
+    <script src="js/premium-motion.js?v=20261126"></script>
+    <script src="js/officers-admin.js?v=20261126"></script>
 </body>
 
 </html>

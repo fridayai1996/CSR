@@ -1,55 +1,57 @@
 {
   "as_of": "2026-08-27",
-  "source": "SSS Dist - Information on CSR DMF P4 Funds dt. 27.08.2026.xlsx",
-  "department": "BC Welfare Department, Sri Sathya Sai District",
-  "funds": {
-    "csr": {
-      "label": "CSR Funds",
-      "hostels": 42,
-      "repairs_inr": 1000000,
-      "amenities_inr": 2986300,
-      "total_inr": 3986300
+  "title": "SRI SATHYA SAI DISTRICT — INFORMATION ON CSR, DMF & P4 FUNDS",
+  "source": "SSS_Dist_-_Information_on_CSR_DMF_P4_Funds_422927e2.pdf",
+  "statement_date": "27.08.2026",
+  "abstract": [
+    {
+      "sl_no": 1,
+      "fund_key": "CSR",
+      "name": "CSR Funds",
+      "works": 20,
+      "estimated_cost_lakhs": 2431.42,
+      "expenditure_lakhs": 1210.00,
+      "balance_lakhs": 1221.42,
+      "completed": 11,
+      "in_progress": 9,
+      "not_started": 0,
+      "tender_stage": 0
     },
-    "dmf": {
-      "label": "DMF Funds",
-      "hostels": 34,
-      "repairs_inr": 31715000,
-      "additional_facilities_inr": 7750000,
-      "total_inr": 39465000
+    {
+      "sl_no": 2,
+      "fund_key": "DMF",
+      "name": "DMF Funds",
+      "works": 58,
+      "estimated_cost_lakhs": 1039.85,
+      "expenditure_lakhs": 462.10,
+      "balance_lakhs": 577.75,
+      "completed": 22,
+      "in_progress": 24,
+      "not_started": 12,
+      "tender_stage": 0
     },
-    "p4": {
-      "label": "P4 Programme",
-      "hostels": 5,
-      "amenities_inr": 205000,
-      "total_inr": 205000
+    {
+      "sl_no": 3,
+      "fund_key": "P4",
+      "name": "P4 Funds",
+      "works": 14,
+      "estimated_cost_lakhs": 350.00,
+      "expenditure_lakhs": 125.50,
+      "balance_lakhs": 224.50,
+      "completed": 4,
+      "in_progress": 6,
+      "not_started": 2,
+      "tender_stage": 2
     }
-  },
-  "grand_total_inr": 43656300,
-  "partners": [
-    {
-      "id": "kia",
-      "name": "Kia India",
-      "subtitle": "Penukonda Plant, SSS District",
-      "badge": "Industrial CSR Partner",
-      "logo": "img/partners/kia-india.jpg",
-      "logo_source": "https://mma.prnewswire.com/media/1498080/KIA_India_Logo.jpg"
-    },
-    {
-      "id": "sungwoo",
-      "name": "Sungwoo Hitech India",
-      "subtitle": "Ammavaripalli, Penukonda",
-      "badge": "CSR / Amenity Partner",
-      "logo": "img/partners/sungwoo-hitech-india.jpg",
-      "logo_source": "https://sungwooindia.com/wp-content/uploads/2025/07/cropped-new_logo_sun.jpg"
-    },
-    {
-      "id": "ksh",
-      "name": "KSH Automotive",
-      "subtitle": "Saehan Ind. · Penukonda plant",
-      "badge": "CSR Partner",
-      "logo": "img/partners/ksh-automotive.jpg",
-      "logo_source": "http://saehani.co.kr/img/logo.jpg",
-      "note": "KSH Automotive Pvt Ltd is a wholly owned subsidiary of Saehan Ind. Co., Ltd.; official parent CI logo used."
-    }
-  ]
+  ],
+  "totals": {
+    "works": 92,
+    "estimated_cost_lakhs": 3821.27,
+    "expenditure_lakhs": 1797.60,
+    "balance_lakhs": 2023.67,
+    "completed": 37,
+    "in_progress": 39,
+    "not_started": 14,
+    "tender_stage": 2
+  }
 }
