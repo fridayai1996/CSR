@@ -4,11 +4,16 @@
   "scripts": {
     "dev": "node server.js",
     "build": "echo 'Static assets and Node server ready'",
+    "deploy": "wrangler deploy",
     "start": "node server.js",
-    "lint": "node --check server.js"
+    "lint": "node --check server.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "express": "^5.3.0",
     "framer-motion": "^13.1.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
   }
 }
