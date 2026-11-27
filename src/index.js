@@ -8,23 +8,23 @@ import crypto from "node:crypto";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[0-9+\s-]{8,20}$/;
 
-function securityHeaders() {
+function securityHeaders(allowSameOriginFrame = false) {
   return {
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
     "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
+    "X-Frame-Options": allowSameOriginFrame ? "SAMEORIGIN" : "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Resource-Policy": "same-origin",
     "X-Permitted-Cross-Domain-Policies": "none",
     "Content-Security-Policy":
-      "default-src 'self'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://srisathyasaicsr.com https://www.srisathyasaicsr.com https://sss-csr-portal.sss-collector-peshi.workers.dev;"
+      `default-src 'self'; base-uri 'self'; form-action 'self' https:; frame-ancestors ${allowSameOriginFrame ? "'self'" : "'none'"}; object-src 'none'; img-src 'self' data: https:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://www.gstatic.com; frame-src 'self' https://docs.google.com https://*.firebaseapp.com; connect-src 'self' https://srisathyasaicsr.com https://www.srisathyasaicsr.com https://sss-csr-portal.sss-collector-peshi.workers.dev https://*.googleapis.com https://*.firebaseio.com;`
   };
 }
 
 function json(data, status = 200, extraHeaders) {
-  const headers = new Headers(securityHeaders());
+  const headers = new Headers(securityHeaders(false));
   headers.set("content-type", "application/json; charset=utf-8");
   if (extraHeaders) {
     for (const [key, value] of Object.entries(extraHeaders)) headers.set(key, value);
@@ -38,11 +38,12 @@ function error(message, status = 400) {
 
 function applySecurity(response) {
   const headers = new Headers(response.headers);
-  const extra = securityHeaders();
+  const contentType = (headers.get("content-type") || "").toLowerCase();
+  const isPdf = contentType.includes("application/pdf");
+  const extra = securityHeaders(isPdf);
   for (const [key, value] of Object.entries(extra)) {
     headers.set(key, value);
   }
-  const contentType = (headers.get("content-type") || "").toLowerCase();
   if (contentType.includes("text/html")) {
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
   } else if (
@@ -51,7 +52,7 @@ function applySecurity(response) {
     contentType.includes("text/css") ||
     contentType.includes("application/javascript") ||
     contentType.includes("text/javascript") ||
-    contentType.includes("application/pdf")
+    isPdf
   ) {
     headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
   }
@@ -567,11 +568,32 @@ async function handleApi(request, env) {
   if (path === "/api/forms/config" && method === "GET") {
     return json({
       ok: true,
+      linkedForm: {
+        formId: "",
+        title: "Sri Sathya Sai District — Departmental CSR Project Proposal Form",
+        responderUri: ""
+      },
       config: {
         formsApiUrl: "",
         formId: "",
         autoSyncIntervalMins: 30,
         syncActive: false
+      }
+    });
+  }
+
+  if (path === "/api/forms/config" && method === "POST") {
+    if (!checkOrigin(request)) return error("Cross-origin submission rejected.", 403);
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    const body = await readJson(request);
+    return json({
+      ok: true,
+      linkedForm: {
+        formId: sanitizeText(body.formId, 160),
+        title: sanitizeText(body.title || "Sri Sathya Sai District — Departmental CSR Project Proposal Form", 200),
+        responderUri: sanitizeText(body.responderUri, 400),
+        updatedAt: new Date().toISOString()
       }
     });
   }
@@ -829,40 +851,70 @@ async function handleApi(request, env) {
   if (path === "/api/admin/proposals" && method === "GET") {
     const admin = await verifyAdminAuth(request, env);
     if (!admin) return error("Authentication required.", 401);
+    let proposals = [];
+    let inquiries = [];
     if (env && env.DB) {
       try {
-        const rows = await env.DB.prepare("SELECT * FROM proposals ORDER BY id DESC").all();
-        if (rows && rows.results) {
-          return json({ ok: true, data: rows.results, count: rows.results.length });
+        const pRows = await env.DB.prepare("SELECT * FROM proposals ORDER BY id DESC").all();
+        if (pRows && pRows.results) {
+          proposals = pRows.results.map(r => Object.assign({ referenceId: "SSS-CSR-" + r.id, status: r.nodal_status }, r));
+        }
+      } catch (_e) {}
+      try {
+        const iRows = await env.DB.prepare("SELECT * FROM contact_messages ORDER BY id DESC").all();
+        if (iRows && iRows.results) {
+          inquiries = iRows.results.map(r => Object.assign({ referenceId: "SSS-HLP-" + r.id }, r));
         }
       } catch (_e) {}
     }
-    return json({ ok: true, data: [], count: 0 });
+    return json({ ok: true, proposals, inquiries, data: proposals, count: proposals.length });
   }
 
   if (path.startsWith("/api/admin/proposals/") && (method === "PUT" || method === "PATCH")) {
+    if (!checkOrigin(request)) return error("Cross-origin submission rejected.", 403);
     const admin = await verifyAdminAuth(request, env);
     if (!admin) return error("Authentication required.", 401);
     const pid = path.split("/").pop();
     const body = await readJson(request);
     const status = sanitizeText(body.nodal_status || body.status, 50);
     const notes = sanitizeText(body.nodal_notes || body.notes, 500);
+    const isInquiry = body.recordType === "inquiry";
 
     if (env && env.DB) {
       try {
-        await env.DB.prepare(
-          "UPDATE proposals SET nodal_status = COALESCE(?, nodal_status), nodal_notes = COALESCE(?, nodal_notes) WHERE id = ?"
-        ).bind(status || null, notes || null, pid).run();
+        if (isInquiry) {
+          await env.DB.prepare(
+            "UPDATE contact_messages SET status = COALESCE(?, status) WHERE id = ?"
+          ).bind(status || null, pid).run();
+        } else {
+          await env.DB.prepare(
+            "UPDATE proposals SET nodal_status = COALESCE(?, nodal_status), nodal_notes = COALESCE(?, nodal_notes) WHERE id = ?"
+          ).bind(status || null, notes || null, pid).run();
+        }
       } catch (_e) {}
     }
-    return json({ ok: true, id: pid, message: "Proposal status updated." });
+    return json({ ok: true, id: pid, message: isInquiry ? "Inquiry status updated." : "Proposal status updated." });
   }
 
   if (path === "/api/officers" && method === "PUT") {
+    if (!checkOrigin(request)) return error("Cross-origin submission rejected.", 403);
     const admin = await verifyAdminAuth(request, env);
     if (!admin) return error("Authentication required.", 401);
     const body = await readJson(request);
-    return json({ ok: true, message: "Officer profile updated.", data: body });
+    return json({ ok: true, message: "Officer profile updated.", officers: body, data: body });
+  }
+
+  if (path.startsWith("/api/projects/") && method === "DELETE") {
+    if (!checkOrigin(request)) return error("Cross-origin submission rejected.", 403);
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    const pid = path.split("/").pop();
+    if (env && env.DB) {
+      try {
+        await env.DB.prepare("DELETE FROM projects WHERE id = ?").bind(pid).run();
+      } catch (_e) {}
+    }
+    return json({ ok: true, id: pid });
   }
 
   // 6. Deprecated Auth Endpoints
@@ -894,6 +946,7 @@ function isForbiddenPath(pathname) {
   if (
     p.startsWith("/.") ||
     p.startsWith("/src/") ||
+    p.startsWith("/data/") ||
     p.startsWith("/tests/") ||
     p.startsWith("/node_modules/") ||
     p.startsWith("/migrations/") ||

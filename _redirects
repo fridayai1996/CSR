@@ -7,4 +7,4 @@
 /website-policies  /website-policies.html  200
 /sitemap           /sitemap.html           200
 /login             /                       301
-/dashboard         /projects               301
+/dashboard         /?admin=1               301

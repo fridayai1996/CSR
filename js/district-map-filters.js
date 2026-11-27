@@ -101,7 +101,7 @@
         fillOpacity: hasFilter && !onlyDmfCovered ? 0.07 : 0.14,
         markerOpacity: hasFilter && !onlyDmfCovered ? 0.38 : 0.72,
         dashArray: hasFilter && !onlyDmfCovered ? '3 4' : null,
-        badgeClass: onlyDmfCovered ? 'DMF District Pool Coverage' : `No ${funds.join(' / ')} Itemized Works`
+        badgeClass: onlyDmfCovered ? 'No itemized DMF works' : `No ${funds.join(' / ')} Itemized Works`
       };
     }
 

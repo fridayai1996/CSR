@@ -18,6 +18,7 @@ function isForbiddenPath(pathname) {
   if (
     p.startsWith("/.") ||
     p.startsWith("/src/") ||
+    p.startsWith("/data/") ||
     p.startsWith("/tests/") ||
     p.startsWith("/node_modules/") ||
     p.startsWith("/migrations/") ||
@@ -71,6 +72,8 @@ test('isForbiddenPath blocks sensitive server files and hidden directories', () 
   assert.equal(isForbiddenPath('/src/index.js'), true);
   assert.equal(isForbiddenPath('/tests/map-and-annotations.test.js'), true);
   assert.equal(isForbiddenPath('/migrations/0001_init.sql'), true);
+  assert.equal(isForbiddenPath('/data/portal-state.json'), true);
+  assert.equal(isForbiddenPath('/data/csr-funds-2026-08-27.json'), true);
   assert.equal(isForbiddenPath('/README.md'), true);
 });
 

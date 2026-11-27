@@ -145,7 +145,7 @@
           " · " +
           escapeHtml(item.completedDate || "Commissioned") +
           "</span>" +
-          '<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25" style="font-size: 0.7rem;">Verified Impact</span>' +
+          '<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25" style="font-size: 0.7rem;">Completed Work</span>' +
           "</div>" +
           '<h3 class="h5 fw-bold text-dark mb-1" style="line-height: 1.35;">' +
           escapeHtml(item.title) +
@@ -164,7 +164,7 @@
           "</span>" +
           "</div>" +
           '<div class="text-end">' +
-          '<span class="pdf-metric-lbl">Verified Outcome</span>' +
+          '<span class="pdf-metric-lbl">Project Result</span>' +
           '<span class="fw-bold text-success small" style="font-variant-numeric: tabular-nums;">' +
           escapeHtml(item.impactMetric) +
           "</span>" +

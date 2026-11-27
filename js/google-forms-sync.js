@@ -74,9 +74,11 @@ function setStatusBanner(message, type = "info") {
 
 async function initFirebaseWorkspaceAuth() {
   try {
-    const res = await fetch("/firebase-applet-config.json");
+    const res = await fetch("/api/firebase-config");
     if (!res.ok) return;
-    const firebaseConfig = await res.json();
+    const payload = await res.json();
+    const firebaseConfig = payload && payload.config ? payload.config : payload;
+    if (!firebaseConfig || !firebaseConfig.apiKey) return;
     const app = initializeApp(firebaseConfig);
     auth = getAuth(app);
 
@@ -247,7 +249,7 @@ function requestWorkspaceActionConfirmation({ title, description, confirmLabel, 
   const confirmBtn = document.getElementById("workspaceConfirmModalBtn");
 
   if (titleEl) titleEl.textContent = title;
-  if (descEl) descEl.innerHTML = description;
+  if (descEl) descEl.textContent = description;
   if (confirmBtn) confirmBtn.textContent = confirmLabel || "Confirm & Proceed";
 
   pendingConfirmAction = onConfirm;
@@ -752,7 +754,7 @@ export function openEmbeddedGoogleFormModal() {
   if (!modalEl || !iframeEl) return;
 
   let embedUrl = "";
-  if (linkedFormConfig.responderUri) {
+  if (linkedFormConfig.responderUri && /^https:\/\/docs\.google\.com\/forms\//i.test(linkedFormConfig.responderUri)) {
     embedUrl = linkedFormConfig.responderUri.includes("?")
       ? `${linkedFormConfig.responderUri}&embedded=true`
       : `${linkedFormConfig.responderUri}?embedded=true`;
@@ -894,11 +896,7 @@ function renderHomeAvailableProjects() {
   const displayList = isFiltering || showAllHomeProposals ? filtered : filtered.slice(0, 6);
 
   if (resultsCountEl) {
-    if (isFiltering) {
-      resultsCountEl.textContent = `Showing ${filtered.length} Matching of ${homeAllProjects.length} Register Entries (92 Total Works)`;
-    } else {
-      resultsCountEl.textContent = `Showing ${displayList.length} of ${homeAllProjects.length} Register Entries (20 CSR · 58 DMF · 14 P4)`;
-    }
+    resultsCountEl.textContent = `Showing ${displayList.length} of ${homeAllProjects.length} entries`;
   }
 
   if (toggleAllBtn) {
@@ -907,8 +905,8 @@ function renderHomeAvailableProjects() {
     } else {
       toggleAllBtn.classList.remove("d-none");
       toggleAllBtn.textContent = showAllHomeProposals
-        ? "Show Featured 6 Works"
-        : `Show All ${homeAllProjects.length} Work Entries`;
+        ? "Show first 6 entries"
+        : `Show all ${homeAllProjects.length} entries`;
     }
   }
 
@@ -965,7 +963,7 @@ function renderHomeAvailableProjects() {
         <div class="col-lg-6">
           <div class="pdf-project-card">
             <div class="d-flex justify-content-between align-items-center gap-2 mb-1.5">
-              <span class="dpr-code-tag">${escapeHtml(p.dpr_code || "DPR-SSS")} · ${escapeHtml(fundLabel)}</span>
+              <span class="dpr-code-tag">${escapeHtml(p.dpr_code || "DPR-SSS")} · ${escapeHtml(fundLabel)}${p.dpr_code === "DMF-13-58" ? " · 46 grouped works" : ""}</span>
               <span class="badge ${statusClass}" style="font-size: 0.7rem;">${escapeHtml(statusText)}${p.remarks ? ` · ${escapeHtml(p.remarks)}` : ""}</span>
             </div>
             <h3 class="project-title">${escapeHtml(p.title)}</h3>
@@ -1170,10 +1168,6 @@ export async function refreshAvailableProjectsOnPage(preloadedProjects) {
   const homeShowcase = document.getElementById("home-projects-showcase");
   if (homeShowcase) {
     homeAllProjects = projects;
-    const countBtn = document.getElementById("home-view-all-proposals-btn");
-    if (countBtn) {
-      countBtn.innerHTML = `View Full CSR, DMF &amp; P4 Register (${projects.length} Entries) <i class="bi bi-arrow-right ms-1"></i>`;
-    }
     syncDynamicDepartmentsDropdown(projects);
     wireHomeAvailableProjectsSearchToolbar();
     renderHomeAvailableProjects();

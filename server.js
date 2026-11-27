@@ -1235,7 +1235,7 @@ app.get("/api/projects", (req, res) => {
 });
 
 // 4b. Direct Departmental Project Submission (On-Website Form -> Automatically publishes to Available Projects)
-app.post("/api/projects", (req, res) => {
+app.post("/api/projects", requireAdminAuth, (req, res) => {
   const body = req.body || {};
   const title = sanitizeText(body.title, 200);
   const department = sanitizeText(body.department || "District Line Department", 150);
@@ -1332,9 +1332,13 @@ app.delete("/api/projects/:id", requireAdminAuth, (req, res) => {
 });
 
 // 4c. Sync Google Forms Responses into CSR Project Bank
-app.post("/api/projects/sync-forms", (req, res) => {
+app.post("/api/projects/sync-forms", requireAdminAuth, (req, res) => {
   const body = req.body || {};
-  const incomingProjects = Array.isArray(body.projects) ? body.projects : [];
+  const incomingProjects = Array.isArray(body.projects)
+    ? body.projects
+    : Array.isArray(body.responses)
+      ? body.responses
+      : [];
   let addedCount = 0;
   const addedProjects = [];
 
@@ -1420,7 +1424,7 @@ app.get("/api/forms/config", (_req, res) => {
   res.json({ ok: true, linkedForm: linkedGoogleForm });
 });
 
-app.post("/api/forms/config", (req, res) => {
+app.post("/api/forms/config", requireAdminAuth, (req, res) => {
   const body = req.body || {};
   const formId = sanitizeText(body.formId, 160);
   const title = sanitizeText(

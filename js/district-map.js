@@ -1,5 +1,5 @@
 /**
- * Sri Sathya Sai District — 32-Mandal Interactive CSR, DMF & P4 Impact Map & Real-Time Telemetry
+ * Sri Sathya Sai District — 32-Mandal CSR, DMF & P4 Project Map
  * Computes every mandal's sanctioned outlay, expenditure, balance, work counts, donors, and executing
  * departments directly from the official 27.08.2026 Statement (/api/projects & /api/funds-summary)
  * plus any newly published Departmental / Google Form proposals.
@@ -77,7 +77,7 @@ function parseBudgetToLakhs(project) {
 
 function formatLakhsLabel(valLakhs, compact = false) {
   const num = Number(valLakhs) || 0;
-  if (num === 0) return compact ? "DMF Pool" : "₹0.00 Lakhs";
+  if (num === 0) return compact ? "₹0 L" : "₹0.00 Lakhs";
   if (compact) {
     return `₹${num.toFixed(num % 1 === 0 ? 0 : 2)} L`;
   }
@@ -146,6 +146,12 @@ function computeMandalTelemetry(mandal) {
   const sectorsSet = new Set();
 
   matchedProjects.forEach((p) => {
+    const fundType = String(p.fund_type || "").toUpperCase();
+    if (!["CSR", "DMF", "P4"].includes(fundType)) {
+      deptCount += 1;
+      return;
+    }
+
     const pMandal = String(p.mandal || "").toLowerCase();
     const divisor = pMandal.includes("all 32 mandals") ? 32 : pMandal.includes("&") ? 2 : 1;
 
@@ -158,11 +164,9 @@ function computeMandalTelemetry(mandal) {
     expLakhs += exp;
     balLakhs += bal;
 
-    const fundType = String(p.fund_type || "").toUpperCase();
     if (fundType === "CSR") csrCount += 1;
     else if (fundType === "DMF") dmfCount += 1;
-    else if (fundType === "P4") p4Count += 1;
-    else deptCount += 1;
+    else p4Count += 1;
 
     const status = String(p.status || "").toLowerCase();
     if (status === "completed") completedCount += 1;
@@ -175,7 +179,7 @@ function computeMandalTelemetry(mandal) {
     if (p.sector) sectorsSet.add(p.sector);
   });
 
-  const totalWorks = matchedProjects.length;
+  const totalWorks = csrCount + dmfCount + p4Count;
   return {
     ...mandal,
     estLakhs: +estLakhs.toFixed(2),
@@ -229,7 +233,7 @@ function getMandalColorTheme(telemetry) {
     fillOpacity: 0.16,
     markerOpacity: 0.78,
     dashArray: null,
-    badgeClass: estLakhs > 0 ? "Targeted P4 / DMF Block" : "DMF District Pool Coverage"
+    badgeClass: estLakhs > 0 ? "Targeted P4 / DMF Block" : "No itemized works"
   };
 }
 
@@ -246,7 +250,6 @@ function buildHoverTooltipHtml(t) {
   if (t.csrCount) fundMix.push(`${t.csrCount} CSR`);
   if (t.dmfCount) fundMix.push(`${t.dmfCount} DMF`);
   if (t.p4Count) fundMix.push(`${t.p4Count} P4`);
-  if (t.deptCount) fundMix.push(`${t.deptCount} Dept`);
 
   const dmfEnabled = activeFundCategories.includes("DMF");
   const filterLabel = activeFundCategories.length > 0 ? activeFundCategories.join(" / ") : "No Fund Selected";
@@ -254,26 +257,26 @@ function buildHoverTooltipHtml(t) {
     activeFundCategories.length === 0
       ? "Filter Off"
       : dmfEnabled
-      ? "DMF Pool (₹726.85L)"
+      ? "No itemized outlay"
       : "₹0.00 L";
   const emptyWorksLabel =
     activeFundCategories.length === 0
       ? "Enable CSR / DMF / P4"
       : dmfEnabled
-      ? "District DMF Pool"
+      ? "No itemized works"
       : `0 ${filterLabel} Works`;
 
   const topSponsors =
     t.sponsors.length > 0
       ? t.sponsors.slice(0, 2).join(", ")
       : dmfEnabled
-      ? "DMF District Pool (46 Balance Works)"
+      ? "No agency listed for this mandal"
       : `No itemized ${filterLabel} agency in block`;
   const topDepts =
     t.departments.length > 0
       ? t.departments.slice(0, 2).join(" · ")
       : dmfEnabled
-      ? "PR / RWS&S / APEWIDC / R&B"
+      ? "No department listed for this mandal"
       : "Open for new proposals";
 
   return `
@@ -293,7 +296,7 @@ function buildHoverTooltipHtml(t) {
         </div>
       </div>
       <div style="font-size:0.71rem;color:#e2e8f0;margin-bottom:3px;">
-        <strong>Expenditure / Bal:</strong> ₹${t.expLakhs.toFixed(2)} L Spent · ₹${t.balLakhs.toFixed(2)} L Bal
+        <strong>Expenditure / Bal:</strong> ${t.totalWorks > 0 ? `₹${t.expLakhs.toFixed(2)} L Spent · ₹${t.balLakhs.toFixed(2)} L Bal` : "No figures listed"}
       </div>
       <div style="font-size:0.71rem;color:#cbd5e1;">
         <strong>Agency / Donor:</strong> ${escapeHtml(topSponsors)}
@@ -351,7 +354,7 @@ function updateTelemetryPanel(mandalId) {
         : activeFundCategories.length === 0
         ? "No Fund Selected"
         : dmfEnabled
-        ? "DMF District Pool"
+        ? "No itemized outlay"
         : "₹0.00 Lakhs";
   }
   if (invSplitEl) {
@@ -361,7 +364,7 @@ function updateTelemetryPanel(mandalId) {
         : activeFundCategories.length === 0
         ? "Enable CSR, DMF, or P4 in the map legend to view outlay"
         : dmfEnabled
-        ? "Covered under DMF Balance 46 Works Abstract (₹726.85 L Pool)"
+        ? "Grouped DMF works are reported only in the district total"
         : `No itemized ${filterTag} works in ${t.name} Mandal`;
   }
   if (projCountEl) {
@@ -371,7 +374,7 @@ function updateTelemetryPanel(mandalId) {
         : activeFundCategories.length === 0
         ? "0 Works (Filter Off)"
         : dmfEnabled
-        ? "District DMF Pool"
+        ? "No itemized works"
         : `0 ${filterTag} Works`;
   }
   if (projSplitEl) {
@@ -380,17 +383,18 @@ function updateTelemetryPanel(mandalId) {
       if (t.csrCount) mix.push(`${t.csrCount} CSR`);
       if (t.dmfCount) mix.push(`${t.dmfCount} DMF`);
       if (t.p4Count) mix.push(`${t.p4Count} P4`);
-      if (t.deptCount) mix.push(`${t.deptCount} Dept`);
       const statuses = [];
       if (t.completedCount) statuses.push(`${t.completedCount} Comp`);
       if (t.inProgressCount) statuses.push(`${t.inProgressCount} Prog`);
       if (t.notStartedCount) statuses.push(`${t.notStartedCount} NS`);
       if (t.tenderCount) statuses.push(`${t.tenderCount} Tender`);
       projSplitEl.textContent = `${mix.join(" · ")} (${statuses.join(", ")})`;
+    } else if (t.deptCount > 0) {
+      projSplitEl.textContent = `${t.deptCount} departmental proposal${t.deptCount === 1 ? "" : "s"} listed below`;
     } else if (activeFundCategories.length === 0) {
       projSplitEl.textContent = "Toggle CSR, DMF, or P4 dots in legend";
     } else if (dmfEnabled) {
-      projSplitEl.textContent = "17 Comp / 19 Prog / 10 NS in Balance DMF Pool";
+      projSplitEl.textContent = "The statement gives no mandal breakdown for the grouped DMF works";
     } else {
       projSplitEl.textContent = `Filtered by: ${filterTag} only`;
     }
@@ -400,7 +404,7 @@ function updateTelemetryPanel(mandalId) {
       t.sponsors.length > 0
         ? t.sponsors.slice(0, 2).join(", ")
         : dmfEnabled
-        ? "DMF / District Collectorate"
+        ? "No agency listed for this mandal"
         : `No ${filterTag} Agency Recorded`;
   }
   if (habEl) {
@@ -412,7 +416,7 @@ function updateTelemetryPanel(mandalId) {
       t.departments.length > 0
         ? t.departments.slice(0, 2).join(", ")
         : dmfEnabled
-        ? "PR / RWS&S / APEWIDC / R&B"
+        ? "No department listed for this mandal"
         : "Open for Departmental / Corporate Proposals";
   }
   if (prioEl) {
@@ -445,7 +449,7 @@ function updateTelemetryPanel(mandalId) {
               <small class="text-muted d-block text-truncate" style="font-size: 0.7rem;">
                 <span class="fw-bold text-dark">${escapeHtml(p.dpr_code || p.fund_type || "WORK")}</span>
                 · ${escapeHtml(p.sponsor || p.department)}
-                · <span class="fw-semibold ${badgeTone}">${escapeHtml(p.status || "Sanctioned")}</span>
+                · <span class="fw-semibold ${badgeTone}">${escapeHtml(p.fund_type ? p.status || "Sanctioned" : "Departmental proposal")}</span>
               </small>
             </div>
             <div class="text-end flex-shrink-0">
@@ -453,7 +457,7 @@ function updateTelemetryPanel(mandalId) {
                 ₹${est.toFixed(2)} L
               </span>
               <small class="text-muted" style="font-size: 0.65rem; font-family: var(--font-mono);">
-                Exp: ₹${exp.toFixed(2)} L
+                ${p.fund_type ? `Exp: ₹${exp.toFixed(2)} L` : "Indicative cost"}
               </small>
             </div>
           </div>`;
@@ -469,8 +473,8 @@ function updateTelemetryPanel(mandalId) {
     } else if (dmfEnabled) {
       projectsListEl.innerHTML = `
         <div class="p-2.5 bg-light border rounded-2 small text-muted">
-          <strong class="text-dark d-block mb-0.5">Covered under District DMF Pool &amp; New Proposals (${escapeHtml(t.name)})</strong>
-          ${escapeHtml(t.name)} Mandal is covered under the Balance 46 DMF Sanctioned Infrastructure, Drinking Water, Health &amp; Education Works (₹726.85 Lakhs District Pool). Corporates &amp; Departments can also propose new CSR or P4 interventions here.
+          <strong class="text-dark d-block mb-0.5">No itemized works for ${escapeHtml(t.name)}</strong>
+          The funds statement groups 46 DMF works without identifying how many fall in each mandal.
         </div>
       `;
     } else {
@@ -572,10 +576,8 @@ function renderMandalDirectoryMatrix(searchQuery = "") {
       const pillOutlay =
         t.estLakhs > 0
           ? formatLakhsLabel(t.estLakhs, true)
-          : activeFundCategories.length === 0
+          : activeFundCategories.length === 0 || dmfEnabled
           ? "—"
-          : dmfEnabled
-          ? "DMF Pool"
           : "₹0 L";
       return `
         <button

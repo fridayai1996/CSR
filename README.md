@@ -1,62 +1,76 @@
-# Sri Sathya Sai District CSR Portal
+# Sri Sathya Sai CSR Connect — District CSR, DMF & P4 Portal
 
-A static website for the Corporate Social Responsibility (CSR) Facilitation Cell of Sri Sathya Sai District, Government of Andhra Pradesh. It connects corporate CSR funding with district development priorities — infrastructure, education, healthcare, water supply, sanitation, and clean energy — and gives companies a single-window channel to propose and adopt projects with the District Administration.
+Official single-window facilitation portal for the Corporate Social Responsibility (CSR) Cell of **Sri Sathya Sai District, Government of Andhra Pradesh**. It publishes the official **27.08.2026 District CSR, DMF & P4 Funds Statement** (92 sanctioned works totaling ₹3,821.27 Lakhs across 32 mandals), interactive mandal-level project mapping, departmental proposals, and Expression of Interest (EoI) intake.
 
-**Live site:** https://www.srisathyasaicsr.com/  
-**Cloudflare Worker (staging):** https://sss-csr-portal.csr-sssdistrict.workers.dev/
-**Official district portal:** https://srisathyasai.ap.gov.in/
+- **Production Domain:** https://www.srisathyasaicsr.com/
+- **Cloudflare Worker URL:** https://sss-csr-portal.sss-collector-peshi.workers.dev/
+- **Official District Portal:** https://srisathyasai.ap.gov.in/
 
-## Pages
+## Pages & Shared Components
 
-| Page | Description |
+| File | Purpose |
 |---|---|
-| [`index.html`](index.html) | Homepage — district snapshot stats, priority sectors, featured CSR project proposals, leadership message, partner CTA, and the CSR proposal (EoI) form |
-| [`about-district.html`](about-district.html) | District profile — administrative demographics, official district map, geography & climate, industrial/agricultural economy, and the full list of 32 mandals |
+| [`index.html`](index.html) | Homepage — Mossline 5-beat scroll story, 27.08.2026 district funds abstract, 32-mandal Leaflet impact map, Collector & Joint Collector messages, success stories, and Form CSR-01 (EoI) |
+| [`projects.html`](projects.html) | District Project Register — searchable/filterable CSR, DMF & P4 sanctioned works, departmental proposals, and downloadable DPR PDF briefs |
+| [`about-district.html`](about-district.html) | District Profile — administrative divisions, demographics, economy, and 32 mandals |
+| [`contact-us.html`](contact-us.html) | Helpdesk & Officers — Collectorate CSR Cell contacts and inquiry form |
+| [`privacy-policy.html`](privacy-policy.html) | Privacy Policy & DPDP Act 2023 notice |
+| [`website-policies.html`](website-policies.html) | Website, copyright, and content policies |
+| [`sitemap.html`](sitemap.html) | HTML portal site map |
+| [`header.html`](header.html), [`footer.html`](footer.html) | Shared institutional header and footer loaded via `main.js` on subpages |
 
-## Tech stack
+## Tech Stack
 
-Plain static HTML/CSS/JS — no build step, no framework, no package manager.
+- **Runtime & Hosting:**
+  - **Cloudflare Workers + Workers Static Assets + D1 (`sss-csr-db`)** via [`src/index.js`](src/index.js) and [`wrangler.jsonc`](wrangler.jsonc) (`run_worker_first: true`)
+  - **Local Node.js / Express 5 server** via [`server.js`](server.js) for local development and full Google Forms / admin persistence
+- **Frontend:**
+  - Bootstrap 5 (CDN), Bootstrap Icons, Inter Tight + JetBrains Mono fonts
+  - Leaflet 1.9.4 for the 32-mandal interactive map ([`js/district-map.js`](js/district-map.js), [`js/district-map-filters.js`](js/district-map-filters.js))
+  - jsPDF 2.5.1 for DPR brief generation ([`js/pdf-generator.js`](js/pdf-generator.js)) and PDF sticky-note annotations ([`js/pdf-annotations.js`](js/pdf-annotations.js))
+  - Firebase v11 Auth + Google Forms sync ([`js/google-forms-sync.js`](js/google-forms-sync.js)), Collectorate admin workspace ([`js/officers-admin.js`](js/officers-admin.js)), and English/Telugu i18n ([`js/i18n.js`](js/i18n.js))
+  - Custom design system stylesheets in [`css/`](css/) (`tokens.css`, `base.css`, `premium.css`, `ui21.css`, `mossline.css`) and [`style.css`](style.css)
 
-- **Bootstrap 5** for layout/components (`bootstrap.min.css`)
-- **jQuery**, **WOW.js** + **animate.css** for scroll animations, **Waypoints** + **CounterUp** for animated stat counters, **Owl Carousel** (library included, not currently used on any page)
-- **Bootstrap Icons** and **Font Awesome 6** (loaded via CDN) for iconography
-- Google Fonts: Bai Jamjuree (headings) and Inter (body)
-- Custom theme variables and component styling layered on top in `style.css` and inline `<style>` blocks in each page
+## Project Structure
 
-## Project structure
-
+```text
+index.html                  Homepage (Mossline scroll story, map, EoI form)
+projects.html               Searchable CSR, DMF & P4 project register
+about-district.html         District profile & 32 mandals
+contact-us.html             Helpdesk & officer directory
+header.html / footer.html   Shared subpage chrome
+src/index.js                Cloudflare Worker (API, D1, security headers, static guard)
+server.js                   Local Express 5 server
+wrangler.jsonc              Cloudflare Workers & D1 configuration
+package.json                Scripts (dev, lint, test, deploy) & dependencies
+css/                        Design tokens, premium styles, Mossline styles
+js/                         Map, i18n, PDF generator, admin & forms modules
+img/                        Emblem (csr_logo.png), officer portraits, district imagery
+data/                       Official 27.08.2026 abstract JSON & portal state (blocked from public HTTP)
+public/assets/              Attached official PDFs (Proposal & 27.08.2026 Statement)
+tests/                      Node test runner unit tests (tests/*.test.js)
 ```
-index.html                About District CSR Portal homepage
-about-district.html        District profile page
-style.css                  Custom site styles
-main.js                    Site behavior (spinner, sticky nav, counters, back-to-top, carousels)
-bootstrap.min.css          Bootstrap framework
-animate.min.css, wow.min.js, easing.min.js, waypoints.min.js, counterup.min.js, owl.carousel.min.{css,js}
-                            Third-party UI libraries
-img/                        All site imagery — see below
-```
 
-### `img/` contents
-
-- `csr_logo.svg` — site emblem (inline SVG, used as favicon and header logo)
-- `cm.jpg`, `collector.jpg`, `collector-portrait.jpg`, `joint-collector.jpg`, `joint-collector-portrait.jpg` — official photos of the Chief Minister, Collector, and Joint Collector (headshots for compact badges, portraits for the Leadership Message section)
-- `district-map.jpg` — official AP Government constituency-wise map of Sri Sathya Sai District (compressed from a 24MB/14042×9934px source to ~475KB/2000px wide for web use)
-- `roads.png` / `drainage.png` / `endowments.png` / `sports.png` / `education.png` / `disaster.png` / `fisheries.png` / `health.png` / `sanitation.png` / `solar.png` / `plantation.png` / `public_utilities.png` (+ `*_active.png` hover variants) — generic sector icons for the Priority Sectors grid
-
-## Running locally
-
-No build or dev server is required — these are plain static files. Open `index.html` directly in a browser, or serve the folder with any static file server, e.g.:
+## Running & Testing Locally
 
 ```bash
-npx serve .
-# or
-python -m http.server 8000
+npm install
+npm run lint
+npm test
+npm run dev
 ```
 
 ## Deployment
 
-Hosted on **Cloudflare Workers** with static assets and D1 database (`wrangler deploy`). Custom domain: `www.srisathyasaicsr.com` (apex `srisathyasaicsr.com` redirects to www).
+Deployed to **Cloudflare Workers** with Static Assets and D1 database (`sss-csr-db`):
 
-## Content accuracy notes
+```bash
+npm run deploy
+```
 
-District facts (formation date, revenue divisions, mandals, villages, population, geography, industries) are sourced from public records (Wikipedia, official district portal, news coverage) and cross-checked where possible. Featured project outlays are **indicative planning figures for discussion**, not confirmed or collected CSR funds — this is stated on the homepage. The Corporate Partners section is an open invitation for founding partners rather than a list of confirmed partners, since none are confirmed yet.
+Ensure `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` are configured via environment variables / Wrangler secrets in production.
+
+## Data & Statutory Notes
+
+- District fund totals (92 sanctioned works, ₹3,821.27 Lakhs estimated cost, ₹1,797.60 Lakhs expenditure, ₹2,023.67 Lakhs balance) and completed work highlights are sourced from the official **District CSR, DMF & P4 Funds Statement dated 27.08.2026**.
+- All personal data collection on Form CSR-01 and the Helpdesk form requires affirmative consent under the **Digital Personal Data Protection (DPDP) Act, 2023**.

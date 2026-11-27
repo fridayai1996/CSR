@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <title>CSR Project Bank | Sri Sathya Sai CSR Connect | Govt of Andhra Pradesh</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Sri Sathya Sai District CSR Project Bank — Searchable repository of verified department-wise proposals in education, healthcare, hostels, and rural infrastructure." name="description">
+    <meta content="Sri Sathya Sai District CSR Project Bank — Search CSR, DMF and P4 works and district department proposals." name="description">
 
     <!-- Favicon -->
     <link href="img/csr_logo.png" rel="icon" type="image/png">
@@ -47,9 +47,9 @@
                 <span aria-hidden="true">·</span>
                 <span>Section 135 &amp; Schedule VII Permissible Proposals</span>
             </div>
-            <h1 class="display-4 fw-bold mb-3 text-white">Verified District CSR Proposals</h1>
+            <h1 class="display-4 fw-bold mb-3 text-white">District Project Register</h1>
             <p class="hero-lede mb-4">
-                Department-wise repository of verified development projects across Sri Sathya Sai District with indicative cost estimates, beneficiary coverage, technical scope, and downloadable DPR concept briefs.
+                Browse sanctioned works and departmental proposals. Filter by fund, mandal or work status.
             </p>
             <div class="d-flex align-items-center gap-3 flex-wrap">
                 <a href="#repository" class="btn btn-info text-white px-4 py-2 fw-bold text-nowrap">
@@ -156,12 +156,13 @@
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 pb-2 border-bottom">
                 <div>
                     <span class="section-kicker mb-0">Official 27.08.2026 Register &amp; Departmental Submissions</span>
-                    <h2 class="h5 fw-bold mb-0 text-dark">Search &amp; Filter CSR, DMF &amp; P4 Sanctioned Works</h2>
+                    <h2 class="h5 fw-bold mb-0 text-dark">Search the Project Register</h2>
                 </div>
                 <span id="results-count" class="unboxed-meta" style="font-family: var(--font-mono); font-variant-numeric: tabular-nums;">
                     Loading register…
                 </span>
             </div>
+            <p class="small text-muted mb-3">The 27 August 2026 statement reports 92 sanctioned works in 47 entries. It lists 46 DMF works together as DMF-13-58. The register also includes departmental proposals.</p>
 
             <div class="row g-3">
                 <!-- Search by keyword, donor, mandal, or department -->
@@ -669,12 +670,21 @@
             renderProjects(filtered);
         }
 
+        function escapeHtml(val) {
+            return String(val == null ? '' : val)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function renderProjects(projects) {
             const container = document.getElementById('project-bank-grid');
             const countLabel = document.getElementById('results-count');
 
             if (countLabel) {
-                countLabel.textContent = `Showing ${projects.length} of ${allProjects.length} Register Entries (92 Total Works)`;
+                countLabel.textContent = `Showing ${projects.length} of ${allProjects.length} entries`;
             }
 
             if (!container) return;
@@ -702,56 +712,58 @@
                 const sponsorText = p.sponsor && p.sponsor !== 'Open for Adoption' ? p.sponsor : 'Open for CSR / P4 Adoption';
                 const estDisplay = typeof p.estimated_cost_lakhs === 'number'
                     ? `₹${p.estimated_cost_lakhs.toFixed(2)} Lakhs`
-                    : p.budget;
+                    : (p.budget || '—');
                 const expBalDisplay = typeof p.expenditure_lakhs === 'number'
                     ? `₹${p.expenditure_lakhs.toFixed(2)} L Exp · ₹${Number(p.balance_lakhs || 0).toFixed(2)} L Bal`
                     : (p.beneficiaries || 'Community Wide');
 
                 const locLabel = p.constituency && p.constituency !== p.mandal
                     ? `${p.mandal} (${p.constituency} Const.)`
-                    : p.mandal;
+                    : (p.mandal || 'Sri Sathya Sai District');
 
                 const deptBadge = p.department
-                    ? `<span class="dept-source-badge ms-1"><i class="bi bi-building-check"></i> ${p.department}</span>`
+                    ? `<span class="dept-source-badge ms-1"><i class="bi bi-building-check"></i> ${escapeHtml(p.department)}</span>`
                     : '';
+
+                const adoptTitle = `${p.dpr_code ? p.dpr_code + ': ' : ''}${p.title || ''}`;
 
                 return `
                 <div class="col-lg-6">
                     <div class="pdf-project-card">
                         <div class="d-flex justify-content-between align-items-center gap-2 mb-1.5">
-                            <span class="dpr-code-tag">${p.dpr_code || 'DPR-SSS'} · ${fundLabel}</span>
-                            <span class="badge ${statusClass}" style="font-size: 0.7rem;">${statusText}${p.remarks ? ' · ' + p.remarks : ''}</span>
+                            <span class="dpr-code-tag">${escapeHtml(p.dpr_code || 'DPR-SSS')} · ${escapeHtml(fundLabel)}${p.dpr_code === "DMF-13-58" ? " · 46 grouped works" : ""}</span>
+                            <span class="badge ${statusClass}" style="font-size: 0.7rem;">${escapeHtml(statusText)}${p.remarks ? ' · ' + escapeHtml(p.remarks) : ''}</span>
                         </div>
-                        <h3 class="project-title">${p.title}</h3>
+                        <h3 class="project-title">${escapeHtml(p.title)}</h3>
                         <div class="project-meta d-flex flex-wrap align-items-center gap-1">
-                            <span class="fw-semibold text-dark">${sponsorText}</span>
+                            <span class="fw-semibold text-dark">${escapeHtml(sponsorText)}</span>
                             <span class="mx-1">·</span>
-                            <span>${locLabel}</span>
+                            <span>${escapeHtml(locLabel)}</span>
                             ${deptBadge}
                         </div>
                         <div class="pdf-metric-grid">
                             <div>
                                 <span class="pdf-metric-lbl">Estimated Cost</span>
-                                <span class="pdf-metric-val">${estDisplay}</span>
+                                <span class="pdf-metric-val">${escapeHtml(estDisplay)}</span>
                             </div>
                             <div>
                                 <span class="pdf-metric-lbl">Expenditure &amp; Balance</span>
-                                <span class="pdf-metric-val" style="font-size: 0.92rem;">${expBalDisplay}</span>
+                                <span class="pdf-metric-val" style="font-size: 0.92rem;">${escapeHtml(expBalDisplay)}</span>
                             </div>
                         </div>
                         <div class="pdf-project-specs">
-                            <p class="mb-2"><strong>Work Scope &amp; Agency:</strong> ${p.components || 'Departmental engineering & equipment works.'}</p>
-                            <p class="mb-0"><strong>Financial &amp; Sector Status:</strong> ${p.sector} · ${p.outcomes || 'District Collectorate tracked.'}</p>
+                            <p class="mb-2"><strong>Work Scope &amp; Agency:</strong> ${escapeHtml(p.components || 'Departmental engineering & equipment works.')}</p>
+                            <p class="mb-0"><strong>Financial &amp; Sector Status:</strong> ${escapeHtml(p.sector)} · ${escapeHtml(p.outcomes || 'District Collectorate tracked.')}</p>
                         </div>
                         <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
                             <span class="dpr-code-tag">
-                                ${p.source || '27.08.2026 Statement'}
+                                ${escapeHtml(p.source || '27.08.2026 Statement')}
                             </span>
                             <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold text-nowrap" onclick="openDprModal(${p.id})">
+                                <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-bold text-nowrap" data-open-dpr="${escapeHtml(p.id)}">
                                     Work Brief &amp; PDF
                                 </button>
-                                <a href="index.html#partner-form" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold text-nowrap" onclick="setAdoptProject('${String((p.dpr_code ? p.dpr_code + ': ' : '') + p.title).replace(/'/g, "\\'")}', '${String(p.sector).replace(/'/g, "\\'")}')">
+                                <a href="index.html#partner-form" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold text-nowrap" data-adopt-title="${escapeHtml(adoptTitle)}" data-adopt-sector="${escapeHtml(p.sector || '')}">
                                     ${statusText === 'Completed' ? 'Scale / Replicate' : 'Contribute / Co-Fund'}
                                 </a>
                             </div>
@@ -759,6 +771,15 @@
                     </div>
                 </div>`;
             }).join('');
+
+            container.querySelectorAll('[data-open-dpr]').forEach(btn => {
+                btn.addEventListener('click', () => openDprModal(btn.getAttribute('data-open-dpr')));
+            });
+            container.querySelectorAll('[data-adopt-title]').forEach(link => {
+                link.addEventListener('click', () => {
+                    setAdoptProject(link.getAttribute('data-adopt-title'), link.getAttribute('data-adopt-sector'));
+                });
+            });
         }
 
         window.updateProjectBankData = function (updatedProjects) {
@@ -784,43 +805,43 @@
 
             document.getElementById('dprModalContent').innerHTML = `
                 <div class="mb-3 pb-2 border-bottom small text-muted">
-                    <strong class="text-dark">Donor / Agency:</strong> ${p.sponsor || 'District CSR Cell'}
+                    <strong class="text-dark">Donor / Agency:</strong> ${escapeHtml(p.sponsor || 'District CSR Cell')}
                     <span class="mx-2">·</span>
-                    <strong class="text-dark">Constituency / Mandal:</strong> ${p.constituency || p.mandal} / ${p.mandal}
+                    <strong class="text-dark">Constituency / Mandal:</strong> ${escapeHtml(p.constituency || p.mandal)} / ${escapeHtml(p.mandal)}
                     <span class="mx-2">·</span>
-                    <strong class="text-dark">Executing Dept:</strong> ${p.department || 'District Line Dept'}
+                    <strong class="text-dark">Executing Dept:</strong> ${escapeHtml(p.department || 'District Line Dept')}
                 </div>
                 <div class="row g-3 mb-4">
                     <div class="col-4">
                         <div class="p-3 bg-light rounded-3 border">
                             <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Estimated Cost</small>
-                            <strong class="fs-5 text-dark" style="font-variant-numeric: tabular-nums;">${estDisplay}</strong>
+                            <strong class="fs-5 text-dark" style="font-variant-numeric: tabular-nums;">${escapeHtml(estDisplay)}</strong>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="p-3 bg-light rounded-3 border">
                             <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Expenditure Incurred</small>
-                            <strong class="fs-5 text-success" style="font-variant-numeric: tabular-nums;">${expDisplay}</strong>
+                            <strong class="fs-5 text-success" style="font-variant-numeric: tabular-nums;">${escapeHtml(expDisplay)}</strong>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="p-3 bg-light rounded-3 border">
                             <small class="text-muted d-block text-uppercase fw-semibold" style="font-size: 0.7rem;">Balance Available</small>
-                            <strong class="fs-5 text-primary" style="font-variant-numeric: tabular-nums;">${balDisplay}</strong>
+                            <strong class="fs-5 text-primary" style="font-variant-numeric: tabular-nums;">${escapeHtml(balDisplay)}</strong>
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
                     <h4 class="h6 fw-bold text-dark mb-1">Present Status &amp; Remarks</h4>
-                    <p class="small text-muted mb-0">${p.status || 'Sanctioned'} — ${p.remarks || 'Active Collectorate tracking'} (${p.sector})</p>
+                    <p class="small text-muted mb-0">${escapeHtml(p.status || 'Sanctioned')} — ${escapeHtml(p.remarks || 'Active Collectorate tracking')} (${escapeHtml(p.sector)})</p>
                 </div>
                 <div class="mb-3">
                     <h4 class="h6 fw-bold text-dark mb-1">Work Scope &amp; Financial Abstract</h4>
-                    <p class="small text-muted mb-0">${p.components || 'Detailed engineering & financial specifications verified by District Collectorate.'}</p>
+                    <p class="small text-muted mb-0">${escapeHtml(p.components || 'Detailed engineering & financial specifications verified by District Collectorate.')}</p>
                 </div>
                 <div class="p-3 bg-light rounded-3 border small">
                     <span class="text-muted d-block">Source Authority</span>
-                    <strong class="text-dark">${p.source || 'District CSR, DMF & P4 Statement (27.08.2026)'} · Office of the District Collector, Puttaparthi</strong>
+                    <strong class="text-dark">${escapeHtml(p.source || 'District CSR, DMF & P4 Statement (27.08.2026)')} · Office of the District Collector, Puttaparthi</strong>
                 </div>
             `;
 
