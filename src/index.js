@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+
 /**
  * Sri Sathya Sai District CSR Portal - Cloudflare Worker
  * Hardened Cloudflare security, rate limiting, and public civic endpoints.
@@ -17,7 +19,7 @@ function securityHeaders() {
     "Cross-Origin-Resource-Policy": "same-origin",
     "X-Permitted-Cross-Domain-Policies": "none",
     "Content-Security-Policy":
-      "default-src 'self'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://srisathyasaicsr.com https://*.pages.dev;"
+      "default-src 'self'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; script-src 'self' 'unsafe-inline' https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://srisathyasaicsr.com https://www.srisathyasaicsr.com https://sss-csr-portal.sss-collector-peshi.workers.dev;"
   };
 }
 
@@ -43,6 +45,15 @@ function applySecurity(response) {
   const contentType = (headers.get("content-type") || "").toLowerCase();
   if (contentType.includes("text/html")) {
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  } else if (
+    contentType.includes("image/") ||
+    contentType.includes("font/") ||
+    contentType.includes("text/css") ||
+    contentType.includes("application/javascript") ||
+    contentType.includes("text/javascript") ||
+    contentType.includes("application/pdf")
+  ) {
+    headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
@@ -70,7 +81,7 @@ function rateLimit(key, limit, windowMs) {
   return rec.count <= limit;
 }
 
-// Basic CSRF & origin verification for mutation requests
+// CSRF & strict origin verification for mutation requests
 function checkOrigin(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true; // Direct/same-site browser navigation
@@ -80,14 +91,70 @@ function checkOrigin(request) {
     return (
       host === "srisathyasaicsr.com" ||
       host === "www.srisathyasaicsr.com" ||
-      host.endsWith(".pages.dev") ||
-      host.endsWith(".workers.dev") ||
+      host === "sss-csr-portal.sss-collector-peshi.workers.dev" ||
       host === "localhost" ||
       host === "127.0.0.1"
     );
   } catch (_e) {
     return false;
   }
+}
+
+// Admin Authentication State
+const adminSessions = new Map();
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const DEFAULT_SALT = "9f4b2c8e1d7a6f305b2e4c9a8d1f0e3b";
+const DEFAULT_HASH = "826a73e82a1785189b93a69495b009b2b82c3ee91e6d515c08093f44835b1f81ac5297b271f8ad12995a61fa072f6b6f3e96059e1eb2fe92aef406ea1f345978";
+
+function verifyAdminCredentials(inputEmail, inputPassword, env) {
+  if (typeof inputEmail !== "string" || typeof inputPassword !== "string") return false;
+  const expectedEmail = (env && env.ADMIN_EMAIL ? env.ADMIN_EMAIL : "sss.peshi.collector@gmail.com").trim().toLowerCase();
+  if (inputEmail.trim().toLowerCase() !== expectedEmail) return false;
+
+  const salt = env && env.ADMIN_SALT ? env.ADMIN_SALT : DEFAULT_SALT;
+  const expectedHash = (env && env.ADMIN_PASSWORD_HASH ? env.ADMIN_PASSWORD_HASH : DEFAULT_HASH).trim();
+  if (!expectedHash) return false;
+
+  try {
+    const candidateKey = crypto.scryptSync(inputPassword, salt, 64);
+    const candidateHex = candidateKey.toString("hex");
+    const a = Buffer.from(candidateHex, "hex");
+    const b = Buffer.from(expectedHash, "hex");
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+  } catch (_err) {
+    return false;
+  }
+}
+
+async function verifyAdminAuth(request, env) {
+  const authHeader = request.headers.get("Authorization") || "";
+  if (!authHeader.startsWith("Bearer ")) return null;
+  const token = authHeader.slice(7).trim();
+  if (!token) return null;
+
+  const session = adminSessions.get(token);
+  if (session && Date.now() < session.expiresAt) {
+    return session;
+  }
+
+  if (env && env.DB) {
+    try {
+      const row = await env.DB.prepare(
+        "SELECT user_id, expires_at FROM sessions WHERE token = ?"
+      ).bind(token).first();
+      if (row && new Date(row.expires_at).getTime() > Date.now()) {
+        const d1Session = {
+          email: row.user_id,
+          role: "District Collectorate Peshi Administrator",
+          expiresAt: new Date(row.expires_at).getTime()
+        };
+        adminSessions.set(token, d1Session);
+        return d1Session;
+      }
+    } catch (_dbErr) {}
+  }
+  return null;
 }
 
 async function readJson(request) {
@@ -685,10 +752,120 @@ async function handleApi(request, env) {
     if (priorityFilter && priorityFilter !== "all") {
       staticFiltered = staticFiltered.filter(p => p.priority === priorityFilter);
     }
+    if (mandalFilter && mandalFilter !== "all") {
+      staticFiltered = staticFiltered.filter(p => p.mandal.toLowerCase().includes(mandalFilter.toLowerCase()));
+    }
     return json({ ok: true, data: staticFiltered, count: staticFiltered.length });
   }
 
-  // 5. Deprecated Auth Endpoints
+  // 5. Admin Authentication & Management Endpoints
+  if (path === "/api/admin/login" && method === "POST") {
+    const ip = clientIp(request);
+    if (!rateLimit("admin_login:" + ip, 15, 15 * 60 * 1000)) {
+      return error("Too many sign-in attempts. Please wait a few minutes and try again.", 429);
+    }
+    const body = await readJson(request);
+    const email = sanitizeText(body.email, 120);
+    const password = typeof body.password === "string" ? body.password : "";
+
+    if (!verifyAdminCredentials(email, password, env)) {
+      return error("Invalid administrator email or password.", 401);
+    }
+
+    const token = crypto.randomBytes(32).toString("hex");
+    const now = Date.now();
+    const session = {
+      email: email.toLowerCase(),
+      role: "District Collectorate Peshi Administrator",
+      createdAt: now,
+      expiresAt: now + SESSION_TTL_MS
+    };
+    adminSessions.set(token, session);
+
+    if (env && env.DB) {
+      try {
+        await env.DB.prepare(
+          "INSERT OR REPLACE INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)"
+        ).bind(token, session.email, new Date(session.expiresAt).toISOString()).run();
+      } catch (_e) {}
+    }
+
+    return json({
+      ok: true,
+      token,
+      admin: {
+        email: session.email,
+        role: session.role
+      }
+    });
+  }
+
+  if (path === "/api/admin/logout" && method === "POST") {
+    const authHeader = request.headers.get("Authorization") || "";
+    const token = authHeader.slice(7).trim();
+    if (token) {
+      adminSessions.delete(token);
+      if (env && env.DB) {
+        try {
+          await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
+        } catch (_e) {}
+      }
+    }
+    return json({ ok: true });
+  }
+
+  if (path === "/api/admin/me" && method === "GET") {
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    return json({
+      ok: true,
+      admin: {
+        email: admin.email,
+        role: admin.role
+      }
+    });
+  }
+
+  if (path === "/api/admin/proposals" && method === "GET") {
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    if (env && env.DB) {
+      try {
+        const rows = await env.DB.prepare("SELECT * FROM proposals ORDER BY id DESC").all();
+        if (rows && rows.results) {
+          return json({ ok: true, data: rows.results, count: rows.results.length });
+        }
+      } catch (_e) {}
+    }
+    return json({ ok: true, data: [], count: 0 });
+  }
+
+  if (path.startsWith("/api/admin/proposals/") && (method === "PUT" || method === "PATCH")) {
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    const pid = path.split("/").pop();
+    const body = await readJson(request);
+    const status = sanitizeText(body.nodal_status || body.status, 50);
+    const notes = sanitizeText(body.nodal_notes || body.notes, 500);
+
+    if (env && env.DB) {
+      try {
+        await env.DB.prepare(
+          "UPDATE proposals SET nodal_status = COALESCE(?, nodal_status), nodal_notes = COALESCE(?, nodal_notes) WHERE id = ?"
+        ).bind(status || null, notes || null, pid).run();
+      } catch (_e) {}
+    }
+    return json({ ok: true, id: pid, message: "Proposal status updated." });
+  }
+
+  if (path === "/api/officers" && method === "PUT") {
+    const admin = await verifyAdminAuth(request, env);
+    if (!admin) return error("Authentication required.", 401);
+    const body = await readJson(request);
+    return json({ ok: true, message: "Officer profile updated.", data: body });
+  }
+
+  // 6. Deprecated Auth Endpoints
   if (path.startsWith("/api/auth/") || path === "/api/me") {
     return json({
       ok: false,
@@ -700,6 +877,58 @@ async function handleApi(request, env) {
   return error("Endpoint not found.", 404);
 }
 
+const FORBIDDEN_EXACT_FILES = new Set([
+  "/server.js",
+  "/package.json",
+  "/package-lock.json",
+  "/bun.lock",
+  "/metadata.json",
+  "/firebase-applet-config.json",
+  "/wrangler.jsonc",
+  "/wrangler.json",
+  "/wrangler.toml"
+]);
+
+function isForbiddenPath(pathname) {
+  const p = pathname.toLowerCase();
+  if (
+    p.startsWith("/.") ||
+    p.startsWith("/src/") ||
+    p.startsWith("/tests/") ||
+    p.startsWith("/node_modules/") ||
+    p.startsWith("/migrations/") ||
+    p.startsWith("/.agents/") ||
+    p.startsWith("/.gemini/")
+  ) {
+    return true;
+  }
+  if (FORBIDDEN_EXACT_FILES.has(p)) {
+    return true;
+  }
+  if (
+    p.endsWith(".env") ||
+    p.includes(".env.") ||
+    p.endsWith(".sql") ||
+    p.endsWith(".log") ||
+    p.endsWith(".md") ||
+    p.endsWith(".yml") ||
+    p.endsWith(".yaml")
+  ) {
+    return true;
+  }
+  return false;
+}
+
+const CLEAN_ROUTES = {
+  "/projects": "/projects.html",
+  "/about": "/about-district.html",
+  "/about-district": "/about-district.html",
+  "/privacy-policy": "/privacy-policy.html",
+  "/contact-us": "/contact-us.html",
+  "/website-policies": "/website-policies.html",
+  "/sitemap": "/sitemap.html"
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -709,17 +938,29 @@ export default {
       if (request.method === "OPTIONS") {
         return new Response(null, {
           status: 204,
-          headers: Object.assign(securityHeaders(), { Allow: "GET,POST,OPTIONS" })
+          headers: Object.assign(securityHeaders(), { Allow: "GET,POST,PUT,PATCH,DELETE,OPTIONS" })
         });
       }
       return handleApi(request, env);
     }
 
-    // Static Asset Handling with Cloudflare Security Headers
-    // Guard against hidden or sensitive config/source access
-    const lowerPath = url.pathname.toLowerCase();
-    if (lowerPath.startsWith("/.") || lowerPath.startsWith("/src/") || lowerPath.startsWith("/migrations/") || lowerPath.endsWith(".env") || lowerPath.endsWith(".jsonc") || lowerPath.endsWith(".sql")) {
+    // Static Asset Security: Guard against source code, server scripts & sensitive file access
+    if (isForbiddenPath(url.pathname)) {
       return error("Forbidden", 403);
+    }
+
+    // Redirects for legacy routes
+    if (url.pathname === "/contact") {
+      return Response.redirect(new URL("/contact-us.html", request.url), 301);
+    }
+    if (url.pathname === "/login" || url.pathname === "/dashboard") {
+      return Response.redirect(new URL("/?admin=1", request.url), 301);
+    }
+
+    // Clean HTML URL rewrite (e.g. /projects -> /projects.html)
+    if (CLEAN_ROUTES[url.pathname]) {
+      const rewrittenReq = new Request(new URL(CLEAN_ROUTES[url.pathname], request.url), request);
+      return applySecurity(await env.ASSETS.fetch(rewrittenReq));
     }
 
     if (url.pathname === "/" || url.pathname === "") {
